@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Belanja — Dapur Emak</title>
+  <title>Belanja — DapurEmak</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f4f7f6;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #64748b;
-      --brand: #15803d;
-      --brand-soft: #dcfce7;
-      --warn-bg: #fef3c7;
-      --warn-ink: #92400e;
+      --brand: #059669;
+      --brand-dark: #047857;
+      --brand-soft: #ecfdf5;
+      --brand-border: #a7f3d0;
+      --accent-dark: #0f172a;
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; }
@@ -22,37 +23,59 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 96px;
+      padding-bottom: 100px;
     }
-    .peringatan-top {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border-bottom: 1px solid #fde68a;
-      padding: 11px 16px;
-      font-size: 13.5px;
-      font-weight: 600;
+
+    /* Tagline Utama Pre-Order */
+    .po-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #ffffff;
+      padding: 14px 16px;
       text-align: center;
+      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.18);
     }
+    .po-badge {
+      display: inline-block;
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .po-text {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
     .container {
-      max-width: 920px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 16px;
     }
+
+    /* Header Toko */
     header.toko-head {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .toko-info { display: flex; align-items: center; gap: 12px; }
     .logo-bulat {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: var(--brand-soft);
       color: var(--brand);
@@ -60,84 +83,215 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       text-align: center;
       flex-shrink: 0;
       overflow: hidden;
       border: 2px solid var(--brand);
     }
     .logo-bulat img { width: 100%; height: 100%; object-fit: cover; }
-    h1 { margin: 0; font-size: 20px; }
-    .sub-toko { font-size: 13px; color: var(--muted); }
-    .nav-pills {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+    h1 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+    .sub-toko { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* 3 Kotak Tab Eksklusif */
+    .tab-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
     }
-    .pill {
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+    .tab-box {
       background: var(--card);
-      font-size: 13.5px;
-      font-weight: 600;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 10px;
+      text-align: center;
       cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-    .pill.active {
-      background: var(--brand);
-      color: #fff;
+    .tab-box:hover {
       border-color: var(--brand);
     }
+    .tab-box.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.22);
+    }
+    .tab-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .tab-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+    .tab-box.active .tab-sub {
+      color: #d1fae5;
+    }
+
+    /* Section Konten */
     .section-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .section-title {
-      margin: 0 0 12px;
+      margin: 0 0 6px;
       font-size: 17px;
+      font-weight: 800;
+    }
+    .detail-kecil {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Kartu Rencana Menu & Checklist */
+    .menu-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+    .menu-card.open {
+      border-color: var(--brand);
+      background: #fcfffd;
+    }
+    .menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .menu-periode {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .menu-nama {
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .menu-detail {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      display: none;
+    }
+    .menu-detail.open { display: block; }
+    .menu-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .check-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s ease;
     }
+    .check-item.checked {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .check-item.habis {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: #f8fafc;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .check-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Grid Bahan Pokok & Bahan Tambahan */
     .grid-items {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 12px;
+      margin-top: 12px;
     }
     .card-item {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: #fff;
+      border-radius: 13px;
+      padding: 13px;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
     }
-    .harga { font-weight: 700; color: var(--brand); font-size: 15px; }
+    .harga { font-weight: 800; color: var(--brand); font-size: 15px; }
     .harga-coret { text-decoration: line-through; color: var(--muted); font-size: 12px; margin-left: 6px; }
-    .detail-kecil { font-size: 12.5px; color: var(--muted); }
+
+    /* Tombol */
     .btn-sm {
-      padding: 8px 12px;
-      border-radius: 9px;
+      padding: 9px 14px;
+      border-radius: 10px;
       border: 0;
       background: var(--brand);
-      color: #fff;
-      font-weight: 600;
+      color: #ffffff;
+      font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
+    .btn-sm:hover { background: var(--brand-dark); }
     .btn-outline {
-      padding: 7px 11px;
-      border-radius: 9px;
+      padding: 7px 12px;
+      border-radius: 10px;
       border: 1px solid var(--brand);
-      background: #fff;
+      background: #ffffff;
       color: var(--brand);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 12.5px;
       cursor: pointer;
     }
@@ -146,58 +300,48 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 9px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      border-radius: 10px;
       padding: 4px 8px;
     }
     .qty-angka {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 14px;
       min-width: 24px;
       text-align: center;
+      color: var(--brand-dark);
     }
-    .menu-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-      margin-bottom: 10px;
-      background: #fcfcfd;
-    }
-    .menu-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .menu-detail {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed #cbd5e1;
-      display: none;
-    }
-    .menu-detail.open { display: block; }
-    .pelengkap-box {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-    }
+
+    /* Floating Bottom Bar */
     .checkout-bar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
+      background: var(--accent-dark);
+      color: #ffffff;
       padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.16);
+      z-index: 40;
     }
+    .checkout-bar .bar-inner {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Modal Checkout */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(15,23,42,0.5);
+      background: rgba(15, 23, 42, 0.6);
       display: none;
       align-items: center;
       justify-content: center;
@@ -206,7 +350,7 @@
     }
     .modal-bg.open { display: flex; }
     .modal-card {
-      background: #fff;
+      background: #ffffff;
       border-radius: 16px;
       max-width: 480px;
       width: 100%;
@@ -214,90 +358,122 @@
       overflow-y: auto;
       padding: 18px;
     }
-    .field { margin-bottom: 11px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
     .field input, .field select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px solid #cbd5e1;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 14px;
     }
     .cart-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 7px 0;
+      padding: 8px 0;
       border-bottom: 1px solid #f1f5f9;
       font-size: 13.5px;
+    }
+    .pay-info-box {
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: #064e3b;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="peringatan-top" id="bannerPeringatan">
-    Memuat informasi pre-order & jadwal pengantaran...
+  <!-- Tagline Utama Pre-Order -->
+  <div class="po-banner">
+    <div class="po-badge">PRE-ORDER</div>
+    <div class="po-text" id="bannerPeringatan">
+      PESAN &amp; BAYAR SEBELUM JAM 17.00, BARANG DIANTAR ESOK PAGI
+    </div>
   </div>
 
   <div class="container">
+    <!-- Header Toko -->
     <header class="toko-head">
       <div class="toko-info">
         <div class="logo-bulat" id="logoBox">Dapur<br>Emak</div>
         <div>
-          <h1 id="namaToko">Dapur Emak</h1>
+          <h1 id="namaToko">DapurEmak</h1>
           <div class="sub-toko" id="statusTokoText">Menghubungkan ke katalog...</div>
         </div>
       </div>
       <a href="index.html" class="btn-outline" style="text-decoration:none;">Ganti Toko</a>
     </header>
 
-    <div class="nav-pills">
-      <button class="pill active" data-tab="semua">Semua</button>
-      <button class="pill" data-tab="menu">Rencana Menu</button>
-      <button class="pill" data-tab="satuan">Belanja Satuan</button>
-      <button class="pill" data-tab="pelengkap">Bahan Pelengkap</button>
+    <!-- 3 Kotak Tab Eksklusif -->
+    <div class="tab-boxes">
+      <button type="button" class="tab-box active" data-tab="menu">
+        <span class="tab-title">Menu</span>
+        <span class="tab-sub">Rotasi 2 Mingguan</span>
+      </button>
+      <button type="button" class="tab-box" data-tab="pokok">
+        <span class="tab-title">Bahan Pokok</span>
+        <span class="tab-sub">Sayur, Lauk &amp; Utama</span>
+      </button>
+      <button type="button" class="tab-box" data-tab="tambahan">
+        <span class="tab-title">Bahan Tambahan</span>
+        <span class="tab-sub">Bumbu &amp; Pelengkap</span>
+      </button>
     </div>
 
+    <!-- Tab 1: Rencana Menu 2 Mingguan -->
     <section class="section-box" id="secMenu">
-      <h2 class="section-title">
-        <span>Rencana Menu (Harian / Mingguan / Bulanan)</span>
-      </h2>
-      <div class="detail-kecil" style="margin-bottom:10px;">
-        Klik salah satu rencana menu untuk melihat bahan pokoknya (mengacu harga satuan) dan memasukkannya ke keranjang.
+      <h2 class="section-title">Rencana Menu (Rotasi 2 Mingguan)</h2>
+      <div class="detail-kecil" style="margin-bottom:12px;">
+        Pilih menu, lalu centang bahan yang dibutuhkan (satuan atau pilih semua). Total otomatis masuk ke bar bawah.
       </div>
       <div id="listMenu">Memuat rencana menu...</div>
     </section>
 
-    <section class="section-box" id="secSatuan">
-      <h2 class="section-title"><span>Belanja Satuan</span></h2>
-      <div class="grid-items" id="listSatuan">Memuat produk satuan...</div>
+    <!-- Tab 2: Bahan Pokok -->
+    <section class="section-box" id="secPokok" style="display:none;">
+      <h2 class="section-title">Bahan Pokok</h2>
+      <div class="detail-kecil">Pilih bahan segar harian sesuai kebutuhanmu.</div>
+      <div class="grid-items" id="listPokok">Memuat bahan pokok...</div>
     </section>
 
-    <section class="section-box pelengkap-box" id="secPelengkap">
-      <h2 class="section-title"><span>Kotak Bahan Pelengkap (Kemasan Baku)</span></h2>
-      <div class="detail-kecil" style="margin-bottom:10px;">
-        Bumbu & bahan pelengkap dengan takaran/kemasan baku agar masakan siap dieksekusi.
-      </div>
-      <div class="grid-items" id="listPelengkap">Memuat bahan pelengkap...</div>
+    <!-- Tab 3: Bahan Tambahan -->
+    <section class="section-box" id="secTambahan" style="display:none;">
+      <h2 class="section-title">Bahan Tambahan</h2>
+      <div class="detail-kecil">Bumbu &amp; bahan pelengkap siap masak.</div>
+      <div class="grid-items" id="listTambahan">Memuat bahan tambahan...</div>
     </section>
   </div>
 
+  <!-- Floating Bottom Bar -->
   <div class="checkout-bar">
-    <div>
-      <div style="font-size:12.5px; color:var(--muted);" id="ringkasQty">0 item dipilih</div>
-      <div style="font-weight:800; font-size:16px;" id="ringkasTotal">Rp 0</div>
+    <div class="bar-inner">
+      <div>
+        <div style="font-size:12px; color:#94a3b8;" id="ringkasQty">0 item dipilih</div>
+        <div style="font-weight:800; font-size:18px; color:#34d399;" id="ringkasTotal">Rp 0</div>
+      </div>
+      <button type="button" class="btn-sm" id="btnBukaCheckout" style="padding:12px 20px; font-size:14px;">
+        Lihat &amp; Bayar PO
+      </button>
     </div>
-    <button class="btn-sm" id="btnBukaCheckout" style="padding:11px 18px;">Lihat Keranjang & Pesan</button>
   </div>
 
+  <!-- Modal Checkout & Pembayaran -->
   <div class="modal-bg" id="modalCheckout">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;">Keranjang & Data Pengantaran</h3>
-        <button class="btn-outline" id="btnTutupModal">Tutup</button>
+        <h3 style="margin:0; font-size:17px;">Ringkasan Pre-Order</h3>
+        <button type="button" class="btn-outline" id="btnTutupModal">Tutup</button>
       </div>
 
       <div id="daftarKeranjang" style="margin-bottom:12px;"></div>
-      <div style="font-weight:700; margin-bottom:14px;" id="modalTotal">Total: Rp 0</div>
+      <div style="font-weight:800; font-size:16px; margin-bottom:14px; color:var(--brand-dark);" id="modalTotal">
+        Total: Rp 0
+      </div>
 
       <form id="formCheckout">
         <div class="field">
@@ -309,19 +485,21 @@
           <input type="tel" id="inpWA" required placeholder="08xxxxxxxxxx" />
         </div>
         <div class="field">
-          <label>Alamat / Blok & No. Rumah *</label>
+          <label>Alamat / Blok &amp; No. Rumah *</label>
           <input type="text" id="inpAlamat" required placeholder="Contoh: Blok C-12, Perumahan Griya..." />
         </div>
         <div class="field">
           <label>Metode Pembayaran *</label>
           <select id="inpBayar">
-            <option value="Transfer Bank">Transfer Bank</option>
-            <option value="QRIS">QRIS</option>
+            <option value="QRIS (DapurEmak)">QRIS — a.n. DapurEmak (Utama)</option>
+            <option value="Transfer Bank (Penanggung Jawab)">Transfer Bank — a.n. Penanggung Jawab DapurEmak</option>
           </select>
         </div>
-        <div class="detail-kecil" id="boxInfoBayar" style="background:#f8fafc; padding:9px; border-radius:8px; margin-bottom:12px;"></div>
-        <button type="submit" class="btn-sm" style="width:100%; padding:12px;" id="btnKirimPesanan">
-          Simpan Pesanan & Kirim ke WhatsApp
+
+        <div class="pay-info-box" id="boxInfoBayar"></div>
+
+        <button type="submit" class="btn-sm" style="width:100%; padding:13px; font-size:14px;" id="btnKirimPesanan">
+          Kirim Pesanan PO ke WhatsApp
         </button>
       </form>
     </div>
@@ -334,7 +512,7 @@
     var storeId = (urlParams.get("store") || localStorage.getItem("dapuremak_store") || "DPR_SLM_01").trim();
 
     var stateData = {
-      namaToko: "Dapur Emak",
+      namaToko: "DapurEmak",
       whatsappToko: "",
       infoBayar: "",
       pesanPeringatan: "",
@@ -361,10 +539,8 @@
       if (h <= 0 || d <= 0) {
         return { hargaAsli: h, hargaAkhir: h, adaDiskon: false, labelDiskon: "" };
       }
-
       var potongan = 0;
       var label = "";
-
       if (d < 100) {
         potongan = Math.round((h * d) / 100);
         label = "Diskon " + d + "%";
@@ -372,10 +548,8 @@
         potongan = d;
         label = "Diskon " + rupiah(d);
       }
-
       var akhir = h - potongan;
       if (akhir < 0) akhir = 0;
-
       return {
         hargaAsli: h,
         hargaAkhir: akhir,
@@ -399,6 +573,45 @@
         }
       }
       return 0;
+    }
+
+    function sinkronSemuaTampilan() {
+      renderBarKeranjang();
+      renderSemuaGrid();
+      renderMenus(stateData.menus || []);
+      if (document.getElementById("modalCheckout").classList.contains("open")) {
+        renderModalKeranjang();
+      }
+    }
+
+    function setItemAdaDiKeranjang(item, aktif) {
+      var stokTersedia = getStokItem(item);
+      var hargaSatuan = hargaEfektif(item);
+      var idx = -1;
+      for (var i = 0; i < cart.length; i++) {
+        if (String(cart[i].id) === String(item.id)) {
+          idx = i;
+          break;
+        }
+      }
+
+      if (aktif) {
+        if (stokTersedia <= 0) return false;
+        if (idx === -1) {
+          cart.push({
+            id: item.id,
+            nama: item.namaProduct,
+            harga: hargaSatuan,
+            qty: 1,
+            stok: stokTersedia
+          });
+        }
+      } else {
+        if (idx > -1) {
+          cart.splice(idx, 1);
+        }
+      }
+      return true;
     }
 
     function ubahQtyItem(item, delta) {
@@ -444,37 +657,19 @@
         });
       }
 
-      renderBarKeranjang();
-      renderSemuaGrid();
-      if (document.getElementById("modalCheckout").classList.contains("open")) {
-        renderModalKeranjang();
-      }
+      sinkronSemuaTampilan();
     }
 
-    function masukkanBahanMenu(menuIndex) {
+    function toggleSemuaBahanMenu(menuIndex, pilihSemua) {
       var menu = stateData.menus[menuIndex];
-      if (!menu || !menu.bahan || menu.bahan.length === 0) {
-        alert("Bahan menu belum terhubung ke ID Produk.");
-        return;
-      }
-      var masuk = 0;
-      var habis = [];
+      if (!menu || !menu.bahan || menu.bahan.length === 0) return;
       for (var i = 0; i < menu.bahan.length; i++) {
         var b = menu.bahan[i];
         if (getStokItem(b) > 0) {
-          ubahQtyItem(b, 1);
-          masuk++;
-        } else {
-          habis.push(b.namaProduct);
+          setItemAdaDiKeranjang(b, pilihSemua);
         }
       }
-      var pesan = masuk > 0
-        ? ("Bahan pokok dari '" + menu.namaMenu + "' sudah dimasukkan ke keranjang.")
-        : "Semua bahan pokok pada menu ini sedang habis stoknya.";
-      if (habis.length > 0) {
-        pesan += "\nStok habis (tidak dimasukkan): " + habis.join(", ");
-      }
-      alert(pesan);
+      sinkronSemuaTampilan();
     }
 
     function renderBarKeranjang() {
@@ -488,7 +683,7 @@
       }
       document.getElementById("ringkasQty").textContent = totalQty + " item dipilih";
       document.getElementById("ringkasTotal").textContent = rupiah(totalRp);
-      document.getElementById("modalTotal").textContent = "Total: " + rupiah(totalRp);
+      document.getElementById("modalTotal").textContent = "Total PO: " + rupiah(totalRp);
     }
 
     function renderProdukGrid(items, targetId, labelTombol) {
@@ -529,25 +724,11 @@
             coret.className = "harga-coret";
             coret.textContent = rupiah(infoDiskon.hargaAsli);
             hrgBox.appendChild(coret);
-
-            var badgeDisc = document.createElement("div");
-            badgeDisc.className = "detail-kecil";
-            badgeDisc.style.color = "#b45309";
-            badgeDisc.style.fontWeight = "600";
-            badgeDisc.textContent = infoDiskon.labelDiskon;
-            hrgBox.appendChild(badgeDisc);
           }
-
-          var stokEl = document.createElement("div");
-          stokEl.className = "detail-kecil";
-          stokEl.style.marginTop = "3px";
-          stokEl.textContent = "Stok: " + stokVal;
 
           infoBox.appendChild(judul);
           infoBox.appendChild(det);
           infoBox.appendChild(hrgBox);
-          infoBox.appendChild(stokEl);
-
           card.appendChild(infoBox);
 
           if (stokVal <= 0) {
@@ -555,7 +736,7 @@
             btnHabis.type = "button";
             btnHabis.className = "btn-outline";
             btnHabis.disabled = true;
-            btnHabis.style.opacity = "0.55";
+            btnHabis.style.opacity = "0.5";
             btnHabis.style.cursor = "not-allowed";
             btnHabis.textContent = "Stok Habis";
             card.appendChild(btnHabis);
@@ -604,9 +785,11 @@
     }
 
     function renderSemuaGrid() {
-      renderProdukGrid(stateData.produkUtama || [], "listSatuan", "+ Keranjang");
-      renderProdukGrid(stateData.produkPelengkap || [], "listPelengkap", "+ Pelengkap");
+      renderProdukGrid(stateData.produkUtama || [], "listPokok", "+ Tambah");
+      renderProdukGrid(stateData.produkPelengkap || [], "listTambahan", "+ Tambah");
     }
+
+    var openMenuSet = {};
 
     function renderMenus(menus) {
       var el = document.getElementById("listMenu");
@@ -617,90 +800,148 @@
       el.innerHTML = "";
       for (var i = 0; i < menus.length; i++) {
         (function(m, idx) {
-          var totalBahan = 0;
-          if (m.bahan && m.bahan.length > 0) {
-            for (var x = 0; x < m.bahan.length; x++) {
-              totalBahan += hargaEfektif(m.bahan[x]);
-            }
-          }
-          var budgetVal = parseAngka(m.estimasiBudget);
-
           var wrapper = document.createElement("div");
-          wrapper.className = "menu-card";
+          wrapper.className = "menu-card" + (openMenuSet[idx] ? " open" : "");
 
           var head = document.createElement("div");
           head.className = "menu-head";
 
           var kiri = document.createElement("div");
-          var namaEl = document.createElement("div");
-          namaEl.style.fontWeight = "700";
-          namaEl.textContent = m.namaMenu;
+          if (m.periode) {
+            var perBadge = document.createElement("span");
+            perBadge.className = "menu-periode";
+            perBadge.textContent = m.periode;
+            kiri.appendChild(perBadge);
+          }
 
+          var namaEl = document.createElement("div");
+          namaEl.className = "menu-nama";
+          namaEl.textContent = m.namaMenu;
+          kiri.appendChild(namaEl);
+
+          var jmlBahan = (m.bahan && m.bahan.length) ? m.bahan.length : 0;
+          var jmlTerpilih = 0;
+          if (m.bahan) {
+            for (var c = 0; c < m.bahan.length; c++) {
+              if (getQtyDiKeranjang(m.bahan[c].id) > 0) jmlTerpilih++;
+            }
+          }
           var metaEl = document.createElement("div");
           metaEl.className = "detail-kecil";
-          metaEl.textContent = (m.periode ? m.periode + " - " : "") +
-            "Perkiraan bahan: " + rupiah(totalBahan) +
-            (budgetVal > 0 ? " (Budget: " + rupiah(budgetVal) + ")" : "");
-
-          kiri.appendChild(namaEl);
+          metaEl.textContent = jmlTerpilih > 0
+            ? (jmlTerpilih + " dari " + jmlBahan + " bahan dicentang")
+            : (jmlBahan + " bahan tersedia — klik untuk pilih");
           kiri.appendChild(metaEl);
 
-          var badgeBtn = document.createElement("span");
-          badgeBtn.className = "btn-outline";
-          badgeBtn.textContent = "Lihat Bahan";
+          var toggleBtn = document.createElement("span");
+          toggleBtn.className = "btn-outline";
+          toggleBtn.textContent = openMenuSet[idx] ? "Tutup" : "Pilih Bahan";
 
           head.appendChild(kiri);
-          head.appendChild(badgeBtn);
+          head.appendChild(toggleBtn);
 
           var detail = document.createElement("div");
-          detail.className = "menu-detail";
-
-          var subJudul = document.createElement("div");
-          subJudul.style.fontSize = "13px";
-          subJudul.style.fontWeight = "600";
-          subJudul.style.marginBottom = "4px";
-          subJudul.textContent = "Bahan Pokok (sesuai harga satuan):";
-          detail.appendChild(subJudul);
-
-          var ul = document.createElement("ul");
-          ul.style.margin = "0 0 8px 18px";
-          ul.style.padding = "0";
-          ul.style.fontSize = "13px";
+          detail.className = "menu-detail" + (openMenuSet[idx] ? " open" : "");
 
           if (m.bahan && m.bahan.length > 0) {
-            for (var b = 0; b < m.bahan.length; b++) {
-              var li = document.createElement("li");
-              var habisLabel = getStokItem(m.bahan[b]) <= 0 ? " (Stok Habis)" : "";
-              li.textContent = m.bahan[b].namaProduct + " - " + rupiah(hargaEfektif(m.bahan[b])) + habisLabel;
-              ul.appendChild(li);
+            var semuaTercentang = true;
+            var adaStok = false;
+            for (var s = 0; s < m.bahan.length; s++) {
+              if (getStokItem(m.bahan[s]) > 0) {
+                adaStok = true;
+                if (getQtyDiKeranjang(m.bahan[s].id) <= 0) {
+                  semuaTercentang = false;
+                }
+              }
             }
+
+            var toolbar = document.createElement("div");
+            toolbar.className = "menu-toolbar";
+
+            var hint = document.createElement("span");
+            hint.className = "detail-kecil";
+            hint.textContent = "Centang bahan (cek total di bawah):";
+            toolbar.appendChild(hint);
+
+            if (adaStok) {
+              var btnAll = document.createElement("button");
+              btnAll.type = "button";
+              btnAll.className = semuaTercentang ? "btn-outline" : "btn-sm";
+              btnAll.textContent = semuaTercentang ? "Batal Semua" : "Pilih Semua";
+              btnAll.addEventListener("click", function(ev) {
+                ev.stopPropagation();
+                toggleSemuaBahanMenu(idx, !semuaTercentang);
+              });
+              toolbar.appendChild(btnAll);
+            }
+            detail.appendChild(toolbar);
+
+            var gridCheck = document.createElement("div");
+            gridCheck.className = "checklist-grid";
+
+            for (var b = 0; b < m.bahan.length; b++) {
+              (function(bahanItem) {
+                var stokB = getStokItem(bahanItem);
+                var isChecked = getQtyDiKeranjang(bahanItem.id) > 0;
+
+                var labelBox = document.createElement("label");
+                labelBox.className = "check-item" + (isChecked ? " checked" : "") + (stokB <= 0 ? " habis" : "");
+
+                var cb = document.createElement("input");
+                cb.type = "checkbox";
+                cb.checked = isChecked;
+                cb.disabled = stokB <= 0;
+                cb.addEventListener("change", function() {
+                  setItemAdaDiKeranjang(bahanItem, cb.checked);
+                  sinkronSemuaTampilan();
+                });
+
+                var textWrap = document.createElement("div");
+                var nm = document.createElement("div");
+                nm.className = "check-label";
+                nm.textContent = bahanItem.namaProduct;
+                textWrap.appendChild(nm);
+
+                if (stokB <= 0) {
+                  var stHabis = document.createElement("div");
+                  stHabis.className = "check-sub";
+                  stHabis.textContent = "Stok habis";
+                  textWrap.appendChild(stHabis);
+                } else if (bahanItem.detail) {
+                  var subInfo = document.createElement("div");
+                  subInfo.className = "check-sub";
+                  subInfo.textContent = bahanItem.detail;
+                  textWrap.appendChild(subInfo);
+                }
+
+                labelBox.appendChild(cb);
+                labelBox.appendChild(textWrap);
+                gridCheck.appendChild(labelBox);
+              })(m.bahan[b]);
+            }
+
+            detail.appendChild(gridCheck);
           } else {
-            var liKosong = document.createElement("li");
-            liKosong.textContent = "Bahan belum ditautkan";
-            ul.appendChild(liKosong);
+            var kosongEl = document.createElement("div");
+            kosongEl.className = "detail-kecil";
+            kosongEl.textContent = "Bahan belum ditautkan pada menu ini.";
+            detail.appendChild(kosongEl);
           }
-          detail.appendChild(ul);
 
           if (m.catatanPelengkap) {
             var catEl = document.createElement("div");
             catEl.className = "detail-kecil";
-            catEl.style.marginBottom = "10px";
-            catEl.style.color = "#92400e";
-            catEl.textContent = "Catatan Pelengkap: " + m.catatanPelengkap;
+            catEl.style.marginTop = "10px";
+            catEl.style.color = "#047857";
+            catEl.textContent = "Saran pelengkap: " + m.catatanPelengkap;
             detail.appendChild(catEl);
           }
 
-          var btnMasuk = document.createElement("button");
-          btnMasuk.type = "button";
-          btnMasuk.className = "btn-sm";
-          btnMasuk.textContent = "Masukkan Bahan Pokok ke Keranjang";
-          btnMasuk.addEventListener("click", function() {
-            masukkanBahanMenu(idx);
-          });
-          detail.appendChild(btnMasuk);
-
           head.addEventListener("click", function() {
-            detail.classList.toggle("open");
+            openMenuSet[idx] = !openMenuSet[idx];
+            wrapper.classList.toggle("open", openMenuSet[idx]);
+            detail.classList.toggle("open", openMenuSet[idx]);
+            toggleBtn.textContent = openMenuSet[idx] ? "Tutup" : "Pilih Bahan";
           });
 
           wrapper.appendChild(head);
@@ -713,7 +954,7 @@
     function renderModalKeranjang() {
       var box = document.getElementById("daftarKeranjang");
       if (cart.length === 0) {
-        box.innerHTML = '<div class="detail-kecil">Keranjang masih kosong.</div>';
+        box.innerHTML = '<div class="detail-kecil">Belum ada item yang dipilih.</div>';
         return;
       }
       box.innerHTML = "";
@@ -764,6 +1005,17 @@
       }
     }
 
+    function updateInfoPembayaran() {
+      var metode = document.getElementById("inpBayar").value;
+      var box = document.getElementById("boxInfoBayar");
+      var tambahanSheet = stateData.infoBayar ? ("<br><br><strong>Detail Tujuan:</strong> " + stateData.infoBayar) : "";
+      if (metode.indexOf("QRIS") === 0) {
+        box.innerHTML = "<strong>QRIS Utama (a.n. DapurEmak):</strong> Pembayaran langsung atas nama usaha DapurEmak. Selesaikan sebelum jam 17.00 agar masuk pengantaran esok pagi." + tambahanSheet;
+      } else {
+        box.innerHTML = "<strong>Transfer Bank (Cadangan):</strong> Masuk ke rekening penanggung jawab pengelola <strong>DapurEmak</strong>. Selesaikan sebelum jam 17.00 agar masuk pengantaran esok pagi." + tambahanSheet;
+      }
+    }
+
     function muatKatalog() {
       if (!API_URL || API_URL.indexOf("TEMPEL_URL") === 0) {
         document.getElementById("statusTokoText").textContent = "API_URL belum diisi di pembeli.html";
@@ -784,20 +1036,25 @@
         }
 
         stateData = data;
-        document.getElementById("namaToko").textContent = data.namaToko || "Dapur Emak";
-        document.getElementById("statusTokoText").textContent = "Kode: " + storeId + " - Status: " + (data.statusToko || "BUKA");
+        document.getElementById("namaToko").textContent = data.namaToko || "DapurEmak";
+        document.getElementById("statusTokoText").textContent = "Kode: " + storeId + " • Status: " + (data.statusToko || "BUKA");
         document.getElementById("bannerPeringatan").textContent =
-          data.pesanPeringatan || "Pre-order aktif: pastikan pesanan & pembayaran sesuai jadwal pengantaran pagi.";
-        document.getElementById("boxInfoBayar").textContent =
-          data.infoBayar ? ("Info Pembayaran: " + data.infoBayar) : "Konfirmasi pembayaran akan diinformasikan melalui WhatsApp.";
+          data.pesanPeringatan || "PESAN & BAYAR SEBELUM JAM 17.00, BARANG DIANTAR ESOK PAGI";
+
+        updateInfoPembayaran();
 
         if (data.logoToko && String(data.logoToko).indexOf("http") === 0) {
           var logoBox = document.getElementById("logoBox");
           logoBox.innerHTML = "";
           var img = document.createElement("img");
           img.src = data.logoToko;
-          img.alt = "Logo";
+          img.alt = "Logo DapurEmak";
           logoBox.appendChild(img);
+        }
+
+        // Buka menu pertama secara default agar langsung terlihat checklist-nya
+        if (data.menus && data.menus.length > 0) {
+          openMenuSet[0] = true;
         }
 
         renderMenus(data.menus || []);
@@ -808,22 +1065,26 @@
       });
     }
 
-    var pills = document.querySelectorAll(".pill");
-    for (var p = 0; p < pills.length; p++) {
-      pills[p].addEventListener("click", function() {
-        for (var k = 0; k < pills.length; k++) {
-          pills[k].classList.remove("active");
+    // Navigasi 3 Kotak Eksklusif
+    var tabBoxes = document.querySelectorAll(".tab-box");
+    for (var p = 0; p < tabBoxes.length; p++) {
+      tabBoxes[p].addEventListener("click", function() {
+        for (var k = 0; k < tabBoxes.length; k++) {
+          tabBoxes[k].classList.remove("active");
         }
         this.classList.add("active");
         var tab = this.getAttribute("data-tab");
-        document.getElementById("secMenu").style.display = (tab === "semua" || tab === "menu") ? "" : "none";
-        document.getElementById("secSatuan").style.display = (tab === "semua" || tab === "satuan") ? "" : "none";
-        document.getElementById("secPelengkap").style.display = (tab === "semua" || tab === "pelengkap") ? "" : "none";
+        document.getElementById("secMenu").style.display = (tab === "menu") ? "" : "none";
+        document.getElementById("secPokok").style.display = (tab === "pokok") ? "" : "none";
+        document.getElementById("secTambahan").style.display = (tab === "tambahan") ? "" : "none";
       });
     }
 
+    document.getElementById("inpBayar").addEventListener("change", updateInfoPembayaran);
+
     document.getElementById("btnBukaCheckout").addEventListener("click", function() {
       renderModalKeranjang();
+      updateInfoPembayaran();
       document.getElementById("modalCheckout").classList.add("open");
     });
 
@@ -834,7 +1095,7 @@
     document.getElementById("formCheckout").addEventListener("submit", function(e) {
       e.preventDefault();
       if (cart.length === 0) {
-        alert("Keranjang masih kosong!");
+        alert("Pilih minimal 1 bahan terlebih dahulu!");
         return;
       }
 
@@ -854,7 +1115,7 @@
 
       var btnSubmit = document.getElementById("btnKirimPesanan");
       btnSubmit.disabled = true;
-      btnSubmit.textContent = "Menyimpan pesanan...";
+      btnSubmit.textContent = "Menyimpan pesanan PO...";
 
       fetch(API_URL, {
         method: "POST",
@@ -878,26 +1139,26 @@
       .finally(function() {
         var noAdmin = (stateData.whatsappToko || "").replace(/[^0-9]/g, "");
         var pesanWA = encodeURIComponent(
-          "Halo *" + (stateData.namaToko || "Dapur Emak") + "*, saya mau pesan:\n" +
+          "Halo *" + (stateData.namaToko || "DapurEmak") + "*, saya mau pesan *PRE-ORDER*:\n" +
           "- Nama: " + nama + "\n" +
           "- WA: " + wa + "\n" +
           "- Alamat/Blok: " + alamat + "\n" +
           "- Item: " + detailText + "\n" +
           "- Total: *" + rupiah(total) + "*\n" +
-          "- Pembayaran: " + bayar
+          "- Pembayaran: " + bayar + "\n" +
+          "(Pesan & bayar sebelum jam 17.00, antar esok pagi)"
         );
 
         cart = [];
-        renderBarKeranjang();
-        renderSemuaGrid();
+        sinkronSemuaTampilan();
         document.getElementById("modalCheckout").classList.remove("open");
         btnSubmit.disabled = false;
-        btnSubmit.textContent = "Simpan Pesanan & Kirim ke WhatsApp";
+        btnSubmit.textContent = "Kirim Pesanan PO ke WhatsApp";
 
         if (noAdmin) {
           window.open("https://wa.me/" + noAdmin + "?text=" + pesanWA, "_blank");
         } else {
-          alert("Pesanan tercatat! Silakan konfirmasi ke WhatsApp toko.");
+          alert("Pesanan PO tercatat! Silakan konfirmasi ke WhatsApp toko.");
         }
       });
     });
