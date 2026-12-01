@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapur Emak — Belanja Sayur & Rencana Menu Harian</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --brand: #15803d;
+      --brand-dark: #166534;
+      --accent: #fef3c7;
+      --accent-ink: #92400e;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.04);
+    }
+    .badge-bismillah {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      color: var(--brand-dark);
+    }
+    p.sub {
+      margin: 0 auto 22px;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .box-masuk {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      max-width: 440px;
+      margin: 0 auto 18px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn:hover { background: var(--brand-dark); }
+    .grid-fitur {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .fitur {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+    }
+    .fitur strong { display: block; margin-bottom: 4px; color: var(--brand-dark); }
+    .fitur span { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge-bismillah">Bismillah</div>
+      <h1>Dapur Emak</h1>
+      <p class="sub">Belanja kebutuhan dapur segar, rencanakan menu harian hingga bulanan, dan atur bumbu pelengkap dengan rapi tanpa repot ke pasar.</p>
+
+      <div class="box-masuk">
+        <label for="storeInput">Kode Toko / Cabang (Store_ID)</label>
+        <input id="storeInput" type="text" value="DPR_SLM_01" placeholder="Contoh: DPR_SLM_01" />
+        <button class="btn" id="btnBukaToko">Buka Katalog & Rencana Menu</button>
+      </div>
+
+      <div class="grid-fitur">
+        <div class="fitur">
+          <strong>Rencana Menu Fleksibel</strong>
+          <span>Pilih rencana menu lalu masukkan bahan pokoknya langsung ke keranjang.</span>
+        </div>
+        <div class="fitur">
+          <strong>Belanja Satuan Segar</strong>
+          <span>Ambil sayur & bahan utama sesuai kebutuhan masak hari ini.</span>
+        </div>
+        <div class="fitur">
+          <strong>Kotak Bahan Pelengkap</strong>
+          <span>Bumbu & pelengkap dengan takaran/kemasan baku agar tidak terlewat.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_STORE_ID = "DPR_SLM_01";
+    const urlParams = new URLSearchParams(window.location.search);
+    const storeParam = urlParams.get("store");
+    const inputEl = document.getElementById("storeInput");
+
+    if (storeParam && storeParam.trim() !== "") {
+      inputEl.value = storeParam.trim();
+    } else if (localStorage.getItem("dapuremak_store")) {
+      inputEl.value = localStorage.getItem("dapuremak_store");
+    } else {
+      inputEl.value = DEFAULT_STORE_ID;
+    }
+
+    document.getElementById("btnBukaToko").addEventListener("click", function () {
+      const storeVal = (inputEl.value || DEFAULT_STORE_ID).trim();
+      localStorage.setItem("dapuremak_store", storeVal);
+      window.location.href = "pembeli.html?store=" + encodeURIComponent(storeVal);
+    });
+  </script>
+</body>
+</html>
