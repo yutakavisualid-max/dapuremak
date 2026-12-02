@@ -614,7 +614,7 @@
         <div class="field">
           <label>Metode Pembayaran *</label>
           <select id="inpBayar">
-            <option value="QRIS (a.n. Babat Gongso Gambarou)">QRIS — a.n. Babat Gongso Gambarou</option>
+            <option value="QRIS (a.n. Babat Gongso Ganbarou)">QRIS — a.n. Babat Gongso Ganbarou</option>
             
             <option value="Transfer Bank (Penanggung Jawab)">Transfer Bank — a.n. Susilo BCA 222 0477 200</option>
           </select>
@@ -1135,7 +1135,7 @@
       var box = document.getElementById("boxInfoBayar");
       var tambahanSheet = stateData.infoBayar ? ("<br><br><strong>Detail Tujuan:</strong> " + stateData.infoBayar) : "";
       if (metode.indexOf("Babat Gongso Gambaro") > -1) {
-        box.innerHTML = "<strong>QRIS a.n. Babat Gongso Gambarou:</strong> Pastikan nama penerima sesuai saat scan/bayar. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi (maksimal jam 09.00)." + tambahanSheet;
+        box.innerHTML = "<strong>QRIS a.n. Babat Gongso Ganbarou:</strong> Pastikan nama penerima sesuai saat scan/bayar. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi (maksimal jam 09.00)." + tambahanSheet;
       } else if (metode.indexOf("QRIS") === 0) {
         box.innerHTML = "<strong>QRIS (DapurEmak):</strong> Selesaikan pembayaran maksimal jam 16.00 agar masuk pengantaran esok pagi (maksimal jam 09.00)." + tambahanSheet;
       } else {
