@@ -1337,7 +1337,7 @@
         console.warn("Simpan sheet kendala:", err);
       })
       .finally(function() {
-        var noAdmin = (stateData.whatsappToko || "").replace(/[^0-9]/g, "");
+        var noAdmin = (stateData.whatsappToko || "6282136428885").replace(/[^0-9]/g, "");
         var pesanWA = encodeURIComponent(
           "Halo *" + (stateData.namaToko || "DapurEmak") + "*, saya mau pesan *PRE-ORDER*:\n" +
           "- Nama: " + nama + "\n" +
@@ -1425,10 +1425,23 @@
         .then(function(res) {
           if (!res.ok) throw new Error("Gagal simpan ke Supabase (" + res.status + ")");
           statusEl.style.color = "#047857";
-          statusEl.textContent = "Terima kasih! Konfirmasi & rating (" + nilaiRating + "★) sudah tersimpan.";
+          statusEl.textContent = "Terima kasih! Konfirmasi & rating (" + nilaiRating + "★) tersimpan. Membuka WhatsApp...";
+
+          var noAdmin = (stateData.whatsappToko || "6282136428885").replace(/[^0-9]/g, "");
+          var pesanKonf = encodeURIComponent(
+            "Halo *" + (stateData.namaToko || "DapurEmak") + "*, *KONFIRMASI PENERIMAAN & RATING*:\n" +
+            "- Nama Pembeli: " + nama + "\n" +
+            "- Rating: *" + nilaiRating + " / 5 bintang*\n" +
+            "- Komentar/Catatan: " + (komentar || "-")
+          );
+
           document.getElementById("formKonfirmasiRating").reset();
           nilaiRating = 0;
           gambarBintang(0);
+
+          if (noAdmin) {
+            window.open("https://wa.me/" + noAdmin + "?text=" + pesanKonf, "_blank");
+          }
         })
         .catch(function(err) {
           statusEl.style.color = "#b91c1c";
