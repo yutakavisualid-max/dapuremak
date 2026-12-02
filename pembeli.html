@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -57,6 +57,75 @@
       max-width: 860px;
       margin: 0 auto;
       padding: 16px;
+    }
+
+    /* Gerbang Aturan Pre-Order di Depan */
+    .gate-card {
+      background: #ffffff;
+      border: 2px solid var(--brand);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.10);
+    }
+    .gate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .gate-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+    .gate-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .aturan-list {
+      margin: 10px 0 14px;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .aturan-list li {
+      margin-bottom: 7px;
+    }
+    .setuju-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .setuju-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--brand);
+      margin-top: 1px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .setuju-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #064e3b;
+      line-height: 1.4;
     }
 
     /* Header Toko */
@@ -285,6 +354,10 @@
       transition: background 0.15s ease;
     }
     .btn-sm:hover { background: var(--brand-dark); }
+    .btn-sm:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
     .btn-outline {
       padding: 7px 12px;
       border-radius: 10px;
@@ -320,12 +393,15 @@
       background: var(--accent-dark);
       color: #ffffff;
       padding: 12px 16px;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.16);
       z-index: 40;
+    }
+    .checkout-bar.show {
+      display: flex;
     }
     .checkout-bar .bar-inner {
       max-width: 860px;
@@ -392,11 +468,54 @@
   <div class="po-banner">
     <div class="po-badge">PRE-ORDER</div>
     <div class="po-text" id="bannerPeringatan">
-      PESAN &amp; BAYAR SEBELUM JAM 17.00, BARANG DIANTAR ESOK PAGI
+      PESAN &amp; BAYAR MAKSIMAL JAM 16.00, BARANG DIANTAR ESOK PAGI (MAKSIMAL JAM 09.00)
     </div>
   </div>
 
-  <div class="container">
+  <!-- Gerbang Aturan Utama (Selalu Muncul di Depan Setiap Kali Buka) -->
+  <div class="container" id="gateAturan">
+    <div class="gate-card">
+      <div class="gate-head">
+        <h2 class="gate-title">Aturan Singkat Pre-Order DapurEmak</h2>
+        <span class="gate-pill">Wajib Dibaca Sebelum Pesan</span>
+      </div>
+      <div class="detail-kecil">
+        Silakan baca poin penting berikut sebelum membuka form Pre-Order:
+      </div>
+
+      <ol class="aturan-list">
+        <li>
+          <strong>Batas Pesan &amp; Bayar (Jam 16.00):</strong> Pesanan dan pembayaran maksimal <strong>jam 16.00 (4 sore)</strong> untuk pengiriman <strong>besok pagi</strong>. Pesanan masuk/terbayar lewat jam 16.00 diproses untuk pengiriman <strong>lusa</strong>.
+        </li>
+        <li>
+          <strong>Jadwal Antar Pagi (Maksimal Jam 09.00):</strong> Pesanan diantar ke alamat pembeli <strong>maksimal jam 09.00 pagi</strong> agar siap digunakan untuk masak pagi.
+        </li>
+        <li>
+          <strong>Konfirmasi Penerimaan &amp; Rating:</strong> Setelah barang diterima, mohon klik tombol <strong>Konfirmasi</strong> di HP Anda serta berikan rating atau catatan singkat bila diperlukan.
+        </li>
+        <li>
+          <strong>Batas Konfirmasi &amp; Kendala (Jam 13.00):</strong> Konfirmasi penerimaan maupun laporan kendala/stok kosong hanya dilayani <strong>maksimal jam 13.00 (1 siang)</strong>. Jika hingga jam 13.00 siang tidak ada konfirmasi atau laporan, pesanan dianggap <strong>diterima dengan baik &amp; sah</strong> dan transaksi dinyatakan selesai.
+        </li>
+        <li>
+          <strong>Penyesuaian Stok Kosong:</strong> Jika ada item yang ternyata kosong/tidak tersedia dan dilaporkan sebelum <strong>jam 13.00 siang</strong>, pembeli dapat memilih <strong>pengembalian dana</strong> item tersebut atau <strong>dialihkan/dibelikan untuk pengiriman hari berikutnya</strong>.
+        </li>
+      </ol>
+
+      <label class="setuju-box" for="chkSetujuAturan">
+        <input type="checkbox" id="chkSetujuAturan" />
+        <span class="setuju-text">
+          Saya sudah membaca dan menyetujui seluruh Aturan Singkat Pre-Order DapurEmak di atas.
+        </span>
+      </label>
+
+      <button type="button" class="btn-sm" id="btnBukaFormPO" style="width:100%; padding:13px; font-size:14.5px;" disabled>
+        Saya Setuju &amp; Buka Form PO
+      </button>
+    </div>
+  </div>
+
+  <!-- Katalog & Form PO (Terbuka Setelah Setuju) -->
+  <div class="container" id="kontenUtamaPO" style="display:none;">
     <!-- Header Toko -->
     <header class="toko-head">
       <div class="toko-info">
@@ -406,7 +525,7 @@
           <div class="sub-toko" id="statusTokoText">Menghubungkan ke katalog...</div>
         </div>
       </div>
-      <a href="index.html" class="btn-outline" style="text-decoration:none;display:none">Ganti Toko</a>
+      <button type="button" class="btn-outline" id="btnLihatUlangAturan">Baca Aturan</button>
     </header>
 
     <!-- 3 Kotak Tab Eksklusif -->
@@ -450,7 +569,7 @@
   </div>
 
   <!-- Floating Bottom Bar -->
-  <div class="checkout-bar">
+  <div class="checkout-bar" id="barCheckoutPO">
     <div class="bar-inner">
       <div>
         <div style="font-size:12px; color:#94a3b8;" id="ringkasQty">0 item dipilih</div>
@@ -476,7 +595,7 @@
       </div>
       <div class="info-ongkir-box" style="margin-bottom: 14px; padding: 11px 14px; border-radius: 10px; background: #fef3c7; border: 1.5px solid #f59e0b; color: #78350f; font-size: 13.5px; line-height: 1.45; font-weight: 500;">
         <span style="display: inline-block; background: #d97706; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-right: 6px; text-transform: uppercase;">Info Ongkir</span>
-        Ongkir menyesuaikan jarak & berat / disepakati saat konfirmasi pesanan (pengantaran pagi Senin–Sabtu).
+        Ongkir menyesuaikan jarak &amp; berat / disepakati saat konfirmasi pesanan (pengantaran pagi maksimal jam 09.00).
       </div>
 
       <form id="formCheckout">
@@ -495,7 +614,8 @@
         <div class="field">
           <label>Metode Pembayaran *</label>
           <select id="inpBayar">
-            <option value="QRIS (DapurEmak)">QRIS — a.n. DapurEmak (Utama)</option>
+            <option value="QRIS (a.n. Babat Gongso Gambaro)">QRIS — a.n. Babat Gongso Gambaro</option>
+            <option value="QRIS (DapurEmak)">QRIS — a.n. DapurEmak</option>
             <option value="Transfer Bank (Penanggung Jawab)">Transfer Bank — a.n. Penanggung Jawab DapurEmak</option>
           </select>
         </div>
@@ -525,6 +645,7 @@
       menus: []
     };
     var cart = [];
+    var aturanDisetujui = false;
 
     function parseAngka(val) {
       if (typeof val === "number") return isNaN(val) ? 0 : Math.round(val);
@@ -1013,10 +1134,12 @@
       var metode = document.getElementById("inpBayar").value;
       var box = document.getElementById("boxInfoBayar");
       var tambahanSheet = stateData.infoBayar ? ("<br><br><strong>Detail Tujuan:</strong> " + stateData.infoBayar) : "";
-      if (metode.indexOf("QRIS") === 0) {
-        box.innerHTML = "<strong>QRIS Utama (a.n. DapurEmak):</strong> Pembayaran langsung atas nama usaha DapurEmak. Selesaikan sebelum jam 17.00 agar masuk pengantaran esok pagi." + tambahanSheet;
+      if (metode.indexOf("Babat Gongso Gambaro") > -1) {
+        box.innerHTML = "<strong>QRIS a.n. Babat Gongso Gambaro:</strong> Pastikan nama penerima sesuai saat scan/bayar. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi (maksimal jam 09.00)." + tambahanSheet;
+      } else if (metode.indexOf("QRIS") === 0) {
+        box.innerHTML = "<strong>QRIS (DapurEmak):</strong> Selesaikan pembayaran maksimal jam 16.00 agar masuk pengantaran esok pagi (maksimal jam 09.00)." + tambahanSheet;
       } else {
-        box.innerHTML = "<strong>Transfer Bank (Cadangan):</strong> Masuk ke rekening penanggung jawab pengelola <strong>DapurEmak</strong>. Selesaikan sebelum jam 17.00 agar masuk pengantaran esok pagi." + tambahanSheet;
+        box.innerHTML = "<strong>Transfer Bank (Cadangan):</strong> Masuk ke rekening penanggung jawab pengelola <strong>DapurEmak</strong>. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi." + tambahanSheet;
       }
     }
 
@@ -1042,8 +1165,9 @@
         stateData = data;
         document.getElementById("namaToko").textContent = data.namaToko || "DapurEmak";
         document.getElementById("statusTokoText").textContent = "Kode: " + storeId + " • Status: " + (data.statusToko || "BUKA");
-        document.getElementById("bannerPeringatan").textContent =
-          data.pesanPeringatan || "PESAN & BAYAR SEBELUM JAM 17.00, BARANG DIANTAR ESOK PAGI";
+        if (data.pesanPeringatan) {
+          document.getElementById("bannerPeringatan").textContent = data.pesanPeringatan;
+        }
 
         updateInfoPembayaran();
 
@@ -1056,7 +1180,6 @@
           logoBox.appendChild(img);
         }
 
-        // Buka menu pertama secara default agar langsung terlihat checklist-nya
         if (data.menus && data.menus.length > 0) {
           openMenuSet[0] = true;
         }
@@ -1068,6 +1191,30 @@
         document.getElementById("statusTokoText").textContent = "Gagal terhubung ke server: " + err.message;
       });
     }
+
+    // Logika Gerbang Persetujuan Aturan (Selalu Muncul Saat Buka Halaman)
+    var chkSetuju = document.getElementById("chkSetujuAturan");
+    var btnBukaFormPO = document.getElementById("btnBukaFormPO");
+
+    chkSetuju.addEventListener("change", function() {
+      btnBukaFormPO.disabled = !chkSetuju.checked;
+    });
+
+    btnBukaFormPO.addEventListener("click", function() {
+      if (!chkSetuju.checked) return;
+      aturanDisetujui = true;
+      document.getElementById("gateAturan").style.display = "none";
+      document.getElementById("kontenUtamaPO").style.display = "";
+      document.getElementById("barCheckoutPO").classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btnLihatUlangAturan").addEventListener("click", function() {
+      document.getElementById("kontenUtamaPO").style.display = "none";
+      document.getElementById("barCheckoutPO").classList.remove("show");
+      document.getElementById("gateAturan").style.display = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     // Navigasi 3 Kotak Eksklusif
     var tabBoxes = document.querySelectorAll(".tab-box");
@@ -1098,6 +1245,10 @@
 
     document.getElementById("formCheckout").addEventListener("submit", function(e) {
       e.preventDefault();
+      if (!aturanDisetujui) {
+        alert("Silakan setujui Aturan Singkat Pre-Order terlebih dahulu.");
+        return;
+      }
       if (cart.length === 0) {
         alert("Pilih minimal 1 bahan terlebih dahulu!");
         return;
@@ -1130,9 +1281,10 @@
             namaPembeli: nama,
             waPembeli: wa,
             alamatBlok: alamat,
-            detailPesanan: detailText,
+            detailPesanan: detailText + " [Menyetujui Aturan PO DapurEmak]",
             totalHarga: total,
             metodePembayaran: bayar,
+            persetujuanAturan: "SETUJU",
             items: cart
           }
         })
@@ -1150,7 +1302,7 @@
           "- Item: " + detailText + "\n" +
           "- Total: *" + rupiah(total) + "*\n" +
           "- Pembayaran: " + bayar + "\n" +
-          "(Pesan & bayar sebelum jam 17.00, antar esok pagi)"
+          "- Aturan PO: *Sudah dibaca & disetujui* (Pesan & bayar maks. jam 16.00, antar maks. jam 09.00, konfirmasi/kendala maks. jam 13.00)"
         );
 
         cart = [];
