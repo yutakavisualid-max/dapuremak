@@ -656,9 +656,9 @@
         <div class="field">
           <label>Metode Pembayaran *</label>
           <select id="inpBayar">
-            <option value="QRIS (a.n. Babat Gongso Gambaro)">QRIS — a.n. Babat Gongso Gambaro</option>
-            <option value="QRIS (DapurEmak)">QRIS — a.n. DapurEmak</option>
-            <option value="Transfer Bank (Penanggung Jawab)">Transfer Bank — a.n. Penanggung Jawab DapurEmak</option>
+            <option value="QRIS (a.n. Babat Gongso Ganbarou)">QRIS — a.n. Babat Gongso Ganbarou</option>
+            
+            <option value="Transfer Bank (Penanggung Jawab)">Transfer Bank — a.n. Susilo BCA 222 0477 200</option>
           </select>
         </div>
 
@@ -1173,17 +1173,15 @@
     }
 
     function updateInfoPembayaran() {
-      var metode = document.getElementById("inpBayar").value;
-      var box = document.getElementById("boxInfoBayar");
-      var tambahanSheet = stateData.infoBayar ? ("<br><br><strong>Detail Tujuan:</strong> " + stateData.infoBayar) : "";
-      if (metode.indexOf("Babat Gongso Gambaro") > -1) {
-        box.innerHTML = "<strong>QRIS a.n. Babat Gongso Gambaro:</strong> Pastikan nama penerima sesuai saat scan/bayar. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi (maksimal jam 09.00)." + tambahanSheet;
-      } else if (metode.indexOf("QRIS") === 0) {
-        box.innerHTML = "<strong>QRIS (DapurEmak):</strong> Selesaikan pembayaran maksimal jam 16.00 agar masuk pengantaran esok pagi (maksimal jam 09.00)." + tambahanSheet;
-      } else {
-        box.innerHTML = "<strong>Transfer Bank (Cadangan):</strong> Masuk ke rekening penanggung jawab pengelola <strong>DapurEmak</strong>. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi." + tambahanSheet;
-      }
-    }
+  var metode = document.getElementById("inpBayar").value;
+  var box = document.getElementById("boxInfoBayar");
+  var tambahanSheet = stateData.infoBayar ? ("<br><br><strong>Detail Tujuan:</strong> " + stateData.infoBayar) : "";
+  if (metode.indexOf("Babat Gongso Ganbarou") > -1) {
+    box.innerHTML = "<strong>QRIS a.n. Babat Gongso Ganbarou:</strong> Pastikan nama penerima sesuai saat scan/bayar. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi (maksimal jam 09.00)." + tambahanSheet;
+  } else {
+    box.innerHTML = "<strong>Transfer Bank (Cadangan):</strong> Masuk ke rekening <strong>Susilo (BCA 222 0477 200)</strong>. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi." + tambahanSheet;
+  }
+}
 
     function muatKatalog() {
       if (!API_URL || API_URL.indexOf("TEMPEL_URL") === 0) {
