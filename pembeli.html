@@ -514,6 +514,48 @@
     </div>
   </div>
 
+  <!-- Blok Konfirmasi Penerimaan & Rating (Tepat di Bawah Kotak Aturan) -->
+  <div class="container" id="boxKonfirmasiRating">
+    <div class="gate-card" style="border-color: var(--border); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
+      <div class="gate-head">
+        <h3 class="gate-title" style="font-size: 16px;">Konfirmasi Penerimaan &amp; Rating</h3>
+        <span class="detail-kecil">Maksimal jam 13.00 siang</span>
+      </div>
+      <div class="detail-kecil" style="margin-bottom: 12px;">
+        Pesanan sudah sampai? Silakan konfirmasi penerimaan, beri rating bintang, dan tulis komentar bila ada.
+      </div>
+
+      <form id="formKonfirmasiRating">
+        <div class="field">
+          <label for="konfNama">Nama Pembeli *</label>
+          <input type="text" id="konfNama" required placeholder="Contoh: Bu Sari / Blok C-12" />
+        </div>
+
+        <div class="field">
+          <label>Rating Pesanan (Klik Bintang) *</label>
+          <div id="starGroup" style="display:flex; gap:8px; font-size:28px; cursor:pointer; user-select:none;">
+            <span data-val="1" style="color:#cbd5e1;">★</span>
+            <span data-val="2" style="color:#cbd5e1;">★</span>
+            <span data-val="3" style="color:#cbd5e1;">★</span>
+            <span data-val="4" style="color:#cbd5e1;">★</span>
+            <span data-val="5" style="color:#cbd5e1;">★</span>
+          </div>
+          <div class="detail-kecil" id="starLabel" style="margin-top:4px;">Pilih 1 sampai 5 bintang</div>
+        </div>
+
+        <div class="field">
+          <label for="konfKomentar">Komentar / Catatan (Jika Ada)</label>
+          <input type="text" id="konfKomentar" placeholder="Contoh: Sayur segar, sampai pagi sebelum jam 9" />
+        </div>
+
+        <button type="submit" class="btn-sm" id="btnKirimKonfirmasi" style="width:100%; padding:12px;">
+          Konfirmasi &amp; Kirim Rating
+        </button>
+        <div class="detail-kecil" id="statusKonfirmasi" style="margin-top:8px;"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- Katalog & Form PO (Terbuka Setelah Setuju) -->
   <div class="container" id="kontenUtamaPO" style="display:none;">
     <!-- Header Toko -->
@@ -1204,6 +1246,7 @@
       if (!chkSetuju.checked) return;
       aturanDisetujui = true;
       document.getElementById("gateAturan").style.display = "none";
+      document.getElementById("boxKonfirmasiRating").style.display = "none";
       document.getElementById("kontenUtamaPO").style.display = "";
       document.getElementById("barCheckoutPO").classList.add("show");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1213,6 +1256,7 @@
       document.getElementById("kontenUtamaPO").style.display = "none";
       document.getElementById("barCheckoutPO").classList.remove("show");
       document.getElementById("gateAturan").style.display = "";
+      document.getElementById("boxKonfirmasiRating").style.display = "";
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
@@ -1318,6 +1362,84 @@
         }
       });
     });
+
+    // Logika Konfirmasi Penerimaan & Rating ke Supabase
+    (function() {
+      var SUPABASE_URL = "https://zbyclwxwvcmtchmjtnaf.supabase.co";
+      var SUPABASE_ANON_KEY = "ISI_ANON_KEY_SUPABASE_KAMU";
+
+      var nilaiRating = 0;
+      var bintangEl = document.querySelectorAll("#starGroup span");
+      var starLabel = document.getElementById("starLabel");
+
+      function gambarBintang(val) {
+        for (var i = 0; i < bintangEl.length; i++) {
+          var v = parseInt(bintangEl[i].getAttribute("data-val"), 10);
+          bintangEl[i].style.color = (v <= val) ? "#f59e0b" : "#cbd5e1";
+        }
+        starLabel.textContent = val > 0 ? ("Rating dipilih: " + val + " dari 5 bintang") : "Pilih 1 sampai 5 bintang";
+      }
+
+      for (var i = 0; i < bintangEl.length; i++) {
+        bintangEl[i].addEventListener("click", function() {
+          nilaiRating = parseInt(this.getAttribute("data-val"), 10);
+          gambarBintang(nilaiRating);
+        });
+      }
+
+      document.getElementById("formKonfirmasiRating").addEventListener("submit", function(e) {
+        e.preventDefault();
+        var nama = document.getElementById("konfNama").value.trim();
+        var komentar = document.getElementById("konfKomentar").value.trim();
+        var statusEl = document.getElementById("statusKonfirmasi");
+        var btn = document.getElementById("btnKirimKonfirmasi");
+
+        if (!nama) {
+          alert("Isi nama pembeli terlebih dahulu.");
+          return;
+        }
+        if (nilaiRating < 1 || nilaiRating > 5) {
+          alert("Silakan klik bintang (1 sampai 5) terlebih dahulu.");
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Menyimpan konfirmasi...";
+        statusEl.textContent = "";
+
+        fetch(SUPABASE_URL + "/rest/v1/konfirmasi_pesanan", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({
+            nama_pembeli: nama,
+            rating: nilaiRating,
+            komentar: komentar || null,
+            status_konfirmasi: "diterima"
+          })
+        })
+        .then(function(res) {
+          if (!res.ok) throw new Error("Gagal simpan ke Supabase (" + res.status + ")");
+          statusEl.style.color = "#047857";
+          statusEl.textContent = "Terima kasih! Konfirmasi & rating (" + nilaiRating + "★) sudah tersimpan.";
+          document.getElementById("formKonfirmasiRating").reset();
+          nilaiRating = 0;
+          gambarBintang(0);
+        })
+        .catch(function(err) {
+          statusEl.style.color = "#b91c1c";
+          statusEl.textContent = "Kendala simpan: " + err.message;
+        })
+        .finally(function() {
+          btn.disabled = false;
+          btn.textContent = "Konfirmasi & Kirim Rating";
+        });
+      });
+    })();
 
     muatKatalog();
   </script>
