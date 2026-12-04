@@ -528,7 +528,7 @@
   <div class="po-banner">
     <div class="po-badge">PRE-ORDER</div>
     <div class="po-text" id="bannerPeringatan">
-      PESAN &amp; BAYAR MAKSIMAL JAM 16.00, BARANG DIANTAR ESOK PAGI (MAKSIMAL JAM 09.00)
+      PESAN &amp; BAYAR MAKSIMAL JAM 15.00, BARANG DIANTAR ESOK PAGI (MAKSIMAL JAM 09.00)
     </div>
   </div>
 
@@ -548,7 +548,7 @@
           <strong>Harga Estimasi &amp; Harga Fixed via WA:</strong> Harga yang tampil di katalog adalah <strong>estimasi</strong>. Silakan buat pesanan terlebih dahulu, lalu kami akan mengirimkan rincian <strong>harga terkunci yang fixed</strong> (lengkap dengan ongkir) melalui WhatsApp.
         </li>
         <li>
-          <strong>Batas Pesan &amp; Bayar (Jam 16.00):</strong> Konfirmasi pesanan dan pembayaran dilakukan setelah menerima info harga fixed, maksimal <strong>jam 16.00 (4 sore)</strong> untuk pengiriman <strong>besok pagi</strong>. Pembayaran lewat jam 16.00 diproses untuk pengiriman <strong>lusa</strong>.
+          <strong>Batas Pesan &amp; Bayar (Jam 15.00):</strong> Konfirmasi pesanan dan pembayaran dilakukan setelah menerima info harga fixed, maksimal <strong>jam 15.00 (3 sore)</strong> untuk pengiriman <strong>besok pagi</strong>. Pembayaran lewat jam 15.00 diproses untuk pengiriman <strong>lusa</strong>.
         </li>
         <li>
           <strong>Jadwal Antar Pagi (Maksimal Jam 09.00):</strong> Pesanan diantar ke alamat pembeli <strong>maksimal jam 09.00 pagi</strong> agar siap digunakan untuk masak pagi.
@@ -1305,9 +1305,9 @@
       var box = document.getElementById("boxInfoBayar");
       var tambahanSheet = stateData.infoBayar ? ("<br><br><strong>Detail Tujuan:</strong> " + stateData.infoBayar) : "";
       if (metode.indexOf("Babat Gongso Ganbarou") > -1) {
-        box.innerHTML = "<strong>QRIS a.n. Babat Gongso Ganbarou:</strong> Pembayaran dilakukan <strong>setelah menerima info harga fixed/terkunci + ongkir via WhatsApp</strong> (maksimal jam 16.00 agar masuk pengantaran esok pagi maks. jam 09.00)." + tambahanSheet;
+        box.innerHTML = "<strong>QRIS a.n. Babat Gongso Ganbarou:</strong> Pembayaran dilakukan <strong>setelah menerima info harga fixed/terkunci + ongkir via WhatsApp</strong> (maksimal jam 15.00 agar masuk pengantaran esok pagi maks. jam 09.00)." + tambahanSheet;
       } else {
-        box.innerHTML = "<strong>Transfer Bank — a.n. Susilo (BCA 222 0477 200):</strong> Pembayaran dilakukan <strong>setelah menerima info harga fixed/terkunci + ongkir via WhatsApp</strong> (maksimal jam 16.00 agar masuk pengantaran esok pagi maks. jam 09.00)." + tambahanSheet;
+        box.innerHTML = "<strong>Transfer Bank — a.n. Susilo (BCA 222 0477 200):</strong> Pembayaran dilakukan <strong>setelah menerima info harga fixed/terkunci + ongkir via WhatsApp</strong> (maksimal jam 15.00 agar masuk pengantaran esok pagi maks. jam 09.00)." + tambahanSheet;
       }
     }
 
@@ -1503,7 +1503,7 @@
           blokTambahanWA +
           "- Estimasi Total Katalog: *" + rupiah(total) + "*\n" +
           "- Rencana Pembayaran: " + bayar + "\n" +
-          "- Catatan: Menunggu info *harga fixed/terkunci + ongkir* via WA untuk segera transfer sebelum jam 16.00.\n" +
+          "- Catatan: Menunggu info *harga fixed/terkunci + ongkir* via WA untuk segera transfer sebelum jam 15.00.\n" +
           "- Aturan PO: *Sudah dibaca & disetujui* (Antar maks. jam 09.00, konfirmasi/kendala maks. jam 13.00)"
         );
 
