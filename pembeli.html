@@ -162,6 +162,30 @@
     h1 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
     .sub-toko { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
+    /* Notice Estimasi Harga */
+    .estimasi-notice {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .estimasi-badge {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     /* 3 Kotak Tab Eksklusif */
     .tab-boxes {
       display: grid;
@@ -485,7 +509,10 @@
 
       <ol class="aturan-list">
         <li>
-          <strong>Batas Pesan &amp; Bayar (Jam 16.00):</strong> Pesanan dan pembayaran maksimal <strong>jam 16.00 (4 sore)</strong> untuk pengiriman <strong>besok pagi</strong>. Pesanan masuk/terbayar lewat jam 16.00 diproses untuk pengiriman <strong>lusa</strong>.
+          <strong>Harga Estimasi &amp; Harga Fixed via WA:</strong> Harga yang tampil di katalog adalah <strong>estimasi</strong>. Silakan buat pesanan terlebih dahulu, lalu kami akan mengirimkan rincian <strong>harga terkunci yang fixed</strong> (lengkap dengan ongkir) melalui WhatsApp.
+        </li>
+        <li>
+          <strong>Batas Pesan &amp; Bayar (Jam 16.00):</strong> Konfirmasi pesanan dan pembayaran dilakukan setelah menerima info harga fixed, maksimal <strong>jam 16.00 (4 sore)</strong> untuk pengiriman <strong>besok pagi</strong>. Pembayaran lewat jam 16.00 diproses untuk pengiriman <strong>lusa</strong>.
         </li>
         <li>
           <strong>Jadwal Antar Pagi (Maksimal Jam 09.00):</strong> Pesanan diantar ke alamat pembeli <strong>maksimal jam 09.00 pagi</strong> agar siap digunakan untuk masak pagi.
@@ -570,6 +597,12 @@
       <button type="button" class="btn-outline" id="btnLihatUlangAturan">Baca Aturan</button>
     </header>
 
+    <!-- Keterangan Awal Bahwa Harga Masih Estimasi -->
+    <div class="estimasi-notice">
+      <span class="estimasi-badge">Info Harga</span>
+      <strong>Harga di bawah ini masih estimasi.</strong> Silakan buat pesanan terlebih dahulu, kami akan mengirimkan <strong>harga terkunci yang fixed</strong> (lengkap dengan ongkir) melalui WhatsApp.
+    </div>
+
     <!-- 3 Kotak Tab Eksklusif -->
     <div class="tab-boxes">
       <button type="button" class="tab-box active" data-tab="menu">
@@ -590,7 +623,7 @@
     <section class="section-box" id="secMenu">
       <h2 class="section-title">Rencana Menu (Rotasi 2 Mingguan)</h2>
       <div class="detail-kecil" style="margin-bottom:12px;">
-        Pilih menu, lalu centang bahan yang dibutuhkan (satuan atau pilih semua). Total otomatis masuk ke bar bawah.
+        Pilih menu, lalu centang bahan yang dibutuhkan (satuan atau pilih semua). Estimasi total otomatis masuk ke bar bawah.
       </div>
       <div id="listMenu">Memuat rencana menu...</div>
     </section>
@@ -598,14 +631,14 @@
     <!-- Tab 2: Bahan Pokok -->
     <section class="section-box" id="secPokok" style="display:none;">
       <h2 class="section-title">Bahan Pokok</h2>
-      <div class="detail-kecil">Pilih bahan segar harian sesuai kebutuhanmu.</div>
+      <div class="detail-kecil">Pilih bahan segar harian sesuai kebutuhanmu (harga tertera masih estimasi).</div>
       <div class="grid-items" id="listPokok">Memuat bahan pokok...</div>
     </section>
 
     <!-- Tab 3: Bahan Tambahan -->
     <section class="section-box" id="secTambahan" style="display:none;">
       <h2 class="section-title">Bahan Tambahan</h2>
-      <div class="detail-kecil">Bumbu &amp; bahan pelengkap siap masak.</div>
+      <div class="detail-kecil">Bumbu &amp; bahan pelengkap siap masak (harga tertera masih estimasi).</div>
       <div class="grid-items" id="listTambahan">Memuat bahan tambahan...</div>
     </section>
   </div>
@@ -615,10 +648,10 @@
     <div class="bar-inner">
       <div>
         <div style="font-size:12px; color:#94a3b8;" id="ringkasQty">0 item dipilih</div>
-        <div style="font-weight:800; font-size:18px; color:#34d399;" id="ringkasTotal">Rp 0</div>
+        <div style="font-weight:800; font-size:18px; color:#34d399;" id="ringkasTotal">Est. Rp 0</div>
       </div>
       <button type="button" class="btn-sm" id="btnBukaCheckout" style="padding:12px 20px; font-size:14px;">
-        Lihat &amp; Bayar PO
+        Lihat &amp; Kirim Pesanan
       </button>
     </div>
   </div>
@@ -632,12 +665,15 @@
       </div>
 
       <div id="daftarKeranjang" style="margin-bottom:12px;"></div>
-      <div style="font-weight:800; font-size:16px; margin-bottom:14px; color:var(--brand-dark);" id="modalTotal">
-        Total: Rp 0
+      <div style="font-weight:800; font-size:16px; margin-bottom:6px; color:var(--brand-dark);" id="modalTotal">
+        Estimasi Total: Rp 0
+      </div>
+      <div style="margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 13px; line-height: 1.45;">
+        <strong>Catatan Harga:</strong> Harga yang tertera di atas adalah <strong>harga estimasi</strong>. <strong>Harga fixed/terkunci</strong> (lengkap dengan ongkir) akan diinfokan kembali melalui WhatsApp setelah pesanan dicek.
       </div>
       <div class="info-ongkir-box" style="margin-bottom: 14px; padding: 11px 14px; border-radius: 10px; background: #fef3c7; border: 1.5px solid #f59e0b; color: #78350f; font-size: 13.5px; line-height: 1.45; font-weight: 500;">
         <span style="display: inline-block; background: #d97706; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-right: 6px; text-transform: uppercase;">Info Ongkir</span>
-        Ongkir menyesuaikan jarak &amp; berat / disepakati saat konfirmasi pesanan (pengantaran pagi maksimal jam 09.00).
+        Ongkir menyesuaikan jarak &amp; berat dan akan dicantumkan bersama harga fixed saat konfirmasi WhatsApp (pengantaran pagi maksimal jam 09.00).
       </div>
 
       <form id="formCheckout">
@@ -657,8 +693,7 @@
           <label>Metode Pembayaran *</label>
           <select id="inpBayar">
             <option value="QRIS (a.n. Babat Gongso Ganbarou)">QRIS — a.n. Babat Gongso Ganbarou</option>
-            
-            <option value="Transfer Bank (Penanggung Jawab)">Transfer Bank — a.n. Susilo BCA 222 0477 200</option>
+            <option value="Transfer Bank (a.n. Susilo BCA 222 0477 200)">Transfer Bank — a.n. Susilo BCA 222 0477 200</option>
           </select>
         </div>
 
@@ -849,8 +884,8 @@
         totalRp += (q * h);
       }
       document.getElementById("ringkasQty").textContent = totalQty + " item dipilih";
-      document.getElementById("ringkasTotal").textContent = rupiah(totalRp);
-      document.getElementById("modalTotal").textContent = "Total PO: " + rupiah(totalRp);
+      document.getElementById("ringkasTotal").textContent = "Est. " + rupiah(totalRp);
+      document.getElementById("modalTotal").textContent = "Estimasi Total: " + rupiah(totalRp);
     }
 
     function renderProdukGrid(items, targetId, labelTombol) {
@@ -883,7 +918,7 @@
           hrgBox.style.marginTop = "6px";
           var hrgSpan = document.createElement("span");
           hrgSpan.className = "harga";
-          hrgSpan.textContent = rupiah(infoDiskon.hargaAkhir);
+          hrgSpan.textContent = "Est. " + rupiah(infoDiskon.hargaAkhir);
           hrgBox.appendChild(hrgSpan);
 
           if (infoDiskon.adaDiskon) {
@@ -1027,7 +1062,7 @@
 
             var hint = document.createElement("span");
             hint.className = "detail-kecil";
-            hint.textContent = "Centang bahan (cek total di bawah):";
+            hint.textContent = "Centang bahan (cek estimasi total di bawah):";
             toolbar.appendChild(hint);
 
             if (adaStok) {
@@ -1139,7 +1174,7 @@
           var br = document.createElement("br");
           var sub = document.createElement("span");
           sub.className = "detail-kecil";
-          sub.textContent = q + " x " + rupiah(h) + " = " + rupiah(q * h);
+          sub.textContent = q + " x Est. " + rupiah(h) + " = " + rupiah(q * h);
           info.appendChild(nm);
           info.appendChild(br);
           info.appendChild(sub);
@@ -1173,15 +1208,15 @@
     }
 
     function updateInfoPembayaran() {
-  var metode = document.getElementById("inpBayar").value;
-  var box = document.getElementById("boxInfoBayar");
-  var tambahanSheet = stateData.infoBayar ? ("<br><br><strong>Detail Tujuan:</strong> " + stateData.infoBayar) : "";
-  if (metode.indexOf("Babat Gongso Ganbarou") > -1) {
-    box.innerHTML = "<strong>QRIS a.n. Babat Gongso Ganbarou:</strong> Pastikan nama penerima sesuai saat scan/bayar. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi (maksimal jam 09.00)." + tambahanSheet;
-  } else {
-    box.innerHTML = "<strong>Transfer Bank (Cadangan):</strong> Masuk ke rekening <strong>Susilo (BCA 222 0477 200)</strong>. Selesaikan maksimal jam 16.00 agar masuk pengantaran esok pagi." + tambahanSheet;
-  }
-}
+      var metode = document.getElementById("inpBayar").value;
+      var box = document.getElementById("boxInfoBayar");
+      var tambahanSheet = stateData.infoBayar ? ("<br><br><strong>Detail Tujuan:</strong> " + stateData.infoBayar) : "";
+      if (metode.indexOf("Babat Gongso Ganbarou") > -1) {
+        box.innerHTML = "<strong>QRIS a.n. Babat Gongso Ganbarou:</strong> Pembayaran dilakukan <strong>setelah menerima info harga fixed/terkunci + ongkir via WhatsApp</strong> (maksimal jam 16.00 agar masuk pengantaran esok pagi maks. jam 09.00)." + tambahanSheet;
+      } else {
+        box.innerHTML = "<strong>Transfer Bank — a.n. Susilo (BCA 222 0477 200):</strong> Pembayaran dilakukan <strong>setelah menerima info harga fixed/terkunci + ongkir via WhatsApp</strong> (maksimal jam 16.00 agar masuk pengantaran esok pagi maks. jam 09.00)." + tambahanSheet;
+      }
+    }
 
     function muatKatalog() {
       if (!API_URL || API_URL.indexOf("TEMPEL_URL") === 0) {
@@ -1306,7 +1341,7 @@
         var q = parseAngka(cart[i].qty);
         var h = parseAngka(cart[i].harga);
         total += (q * h);
-        parts.push(cart[i].nama + " (" + q + "x " + rupiah(h) + ")");
+        parts.push(cart[i].nama + " (" + q + "x Est. " + rupiah(h) + ")");
       }
       var detailText = parts.join(", ");
 
@@ -1323,7 +1358,7 @@
             namaPembeli: nama,
             waPembeli: wa,
             alamatBlok: alamat,
-            detailPesanan: detailText + " [Menyetujui Aturan PO DapurEmak]",
+            detailPesanan: detailText + " [Estimasi - Menunggu Harga Fixed via WA]",
             totalHarga: total,
             metodePembayaran: bayar,
             persetujuanAturan: "SETUJU",
@@ -1335,16 +1370,18 @@
         console.warn("Simpan sheet kendala:", err);
       })
       .finally(function() {
-        var noAdmin = (stateData.whatsappToko || "").replace(/[^0-9]/g, "");
+        var noAdmin = (stateData.whatsappToko || "6282136428885").replace(/[^0-9]/g, "");
+        var rincianItemWA = parts.map(function(p) { return "  • " + p; }).join("\n");
         var pesanWA = encodeURIComponent(
           "Halo *" + (stateData.namaToko || "DapurEmak") + "*, saya mau pesan *PRE-ORDER*:\n" +
           "- Nama: " + nama + "\n" +
-          "- WA: " + wa + "\n" +
+          "- No. WA: " + wa + "\n" +
           "- Alamat/Blok: " + alamat + "\n" +
-          "- Item: " + detailText + "\n" +
-          "- Total: *" + rupiah(total) + "*\n" +
-          "- Pembayaran: " + bayar + "\n" +
-          "- Aturan PO: *Sudah dibaca & disetujui* (Pesan & bayar maks. jam 16.00, antar maks. jam 09.00, konfirmasi/kendala maks. jam 13.00)"
+          "- Rincian Pesanan (Estimasi):\n" + rincianItemWA + "\n" +
+          "- Estimasi Total: *" + rupiah(total) + "*\n" +
+          "- Rencana Pembayaran: " + bayar + "\n" +
+          "- Catatan: Menunggu info *harga fixed/terkunci + ongkir* via WA untuk segera transfer sebelum jam 16.00.\n" +
+          "- Aturan PO: *Sudah dibaca & disetujui* (Antar maks. jam 09.00, konfirmasi/kendala maks. jam 13.00)"
         );
 
         cart = [];
@@ -1364,7 +1401,7 @@
     // Logika Konfirmasi Penerimaan & Rating ke Supabase
     (function() {
       var SUPABASE_URL = "https://zbyclwxwvcmtchmjtnaf.supabase.co";
-      var SUPABASE_ANON_KEY = "ISI_ANON_KEY_SUPABASE_KAMU";
+      var SUPABASE_ANON_KEY = "sb_publishable_3h3IcmYHQ429AMpbG9zihQ_cP5IWVKz";
 
       var nilaiRating = 0;
       var bintangEl = document.querySelectorAll("#starGroup span");
@@ -1423,10 +1460,23 @@
         .then(function(res) {
           if (!res.ok) throw new Error("Gagal simpan ke Supabase (" + res.status + ")");
           statusEl.style.color = "#047857";
-          statusEl.textContent = "Terima kasih! Konfirmasi & rating (" + nilaiRating + "★) sudah tersimpan.";
+          statusEl.textContent = "Terima kasih! Konfirmasi & rating (" + nilaiRating + "★) tersimpan. Membuka WhatsApp...";
+
+          var noAdmin = (stateData.whatsappToko || "6282136428885").replace(/[^0-9]/g, "");
+          var pesanKonf = encodeURIComponent(
+            "Halo *" + (stateData.namaToko || "DapurEmak") + "*, *KONFIRMASI PENERIMAAN & RATING*:\n" +
+            "- Nama Pembeli: " + nama + "\n" +
+            "- Rating: *" + nilaiRating + " / 5 bintang*\n" +
+            "- Komentar/Catatan: " + (komentar || "-")
+          );
+
           document.getElementById("formKonfirmasiRating").reset();
           nilaiRating = 0;
           gambarBintang(0);
+
+          if (noAdmin) {
+            window.open("https://wa.me/" + noAdmin + "?text=" + pesanKonf, "_blank");
+          }
         })
         .catch(function(err) {
           statusEl.style.color = "#b91c1c";
