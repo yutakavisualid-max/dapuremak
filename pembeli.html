@@ -251,6 +251,31 @@
       line-height: 1.45;
     }
 
+    /* Kotak Pesanan Tambahan di Luar Katalog */
+    .custom-order-box {
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .custom-order-box textarea {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 76px;
+      background: #ffffff;
+    }
+    .custom-order-box textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+
     /* Kartu Rencana Menu & Checklist */
     .menu-card {
       border: 1px solid var(--border);
@@ -460,12 +485,13 @@
     }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-    .field input, .field select {
+    .field input, .field select, .field textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-size: 14px;
+      font-family: inherit;
     }
     .cart-row {
       display: flex;
@@ -474,6 +500,16 @@
       padding: 8px 0;
       border-bottom: 1px solid #f1f5f9;
       font-size: 13.5px;
+    }
+    .custom-preview-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 12px;
     }
     .pay-info-box {
       background: var(--brand-soft);
@@ -641,6 +677,24 @@
       <div class="detail-kecil">Bumbu &amp; bahan pelengkap siap masak (harga tertera masih estimasi).</div>
       <div class="grid-items" id="listTambahan">Memuat bahan tambahan...</div>
     </section>
+
+    <!-- Kotak Pesanan Tambahan di Luar Katalog -->
+    <section class="custom-order-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <h3 class="section-title" style="margin:0; font-size:16px; color:#92400e;">
+          Pesanan Tambahan di Luar Katalog (Opsional)
+        </h3>
+        <span class="gate-pill">Request Khusus</span>
+      </div>
+      <div class="detail-kecil" style="color:#78350f; margin-top:4px;">
+        Ada kebutuhan khusus yang belum tercantum di katalog? Tulis rincian &amp; jumlahnya di bawah ini (harga fixed akan dicek dan diinfokan lewat WhatsApp).
+      </div>
+      <textarea
+        id="inpPesananKhusus"
+        rows="3"
+        placeholder="Contoh: Daging ayam khusus paha 25 biji, tahu putih 2 bungkus, atau request potongan tertentu..."
+      ></textarea>
+    </section>
   </div>
 
   <!-- Floating Bottom Bar -->
@@ -665,11 +719,13 @@
       </div>
 
       <div id="daftarKeranjang" style="margin-bottom:12px;"></div>
+      <div id="previewPesananKhusus" class="custom-preview-box" style="display:none;"></div>
+
       <div style="font-weight:800; font-size:16px; margin-bottom:6px; color:var(--brand-dark);" id="modalTotal">
         Estimasi Total: Rp 0
       </div>
       <div style="margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 13px; line-height: 1.45;">
-        <strong>Catatan Harga:</strong> Harga yang tertera di atas adalah <strong>harga estimasi</strong>. <strong>Harga fixed/terkunci</strong> (lengkap dengan ongkir) akan diinfokan kembali melalui WhatsApp setelah pesanan dicek.
+        <strong>Catatan Harga:</strong> Harga yang tertera di atas adalah <strong>harga estimasi</strong> (belum termasuk item tambahan di luar katalog bila ada). <strong>Harga fixed/terkunci</strong> (lengkap dengan ongkir) akan diinfokan kembali melalui WhatsApp setelah pesanan dicek.
       </div>
       <div class="info-ongkir-box" style="margin-bottom: 14px; padding: 11px 14px; border-radius: 10px; background: #fef3c7; border: 1.5px solid #f59e0b; color: #78350f; font-size: 13.5px; line-height: 1.45; font-weight: 500;">
         <span style="display: inline-block; background: #d97706; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-right: 6px; text-transform: uppercase;">Info Ongkir</span>
@@ -688,6 +744,10 @@
         <div class="field">
           <label>Alamat / Blok &amp; No. Rumah *</label>
           <input type="text" id="inpAlamat" required placeholder="Contoh: Blok C-12, Perumahan Griya..." />
+        </div>
+        <div class="field">
+          <label>Pesanan Tambahan di Luar Katalog (Opsional)</label>
+          <textarea id="inpPesananKhususModal" rows="2" placeholder="Contoh: Daging ayam khusus paha 25 biji"></textarea>
         </div>
         <div class="field">
           <label>Metode Pembayaran *</label>
@@ -733,6 +793,11 @@
 
     function rupiah(angka) {
       return "Rp " + parseAngka(angka).toLocaleString("id-ID");
+    }
+
+    function getPesananKhusus() {
+      var elUtama = document.getElementById("inpPesananKhusus");
+      return elUtama ? elUtama.value.trim() : "";
     }
 
     function hitungDiskon(hargaRaw, diskonRaw) {
@@ -883,9 +948,14 @@
         totalQty += q;
         totalRp += (q * h);
       }
-      document.getElementById("ringkasQty").textContent = totalQty + " item dipilih";
+      var khusus = getPesananKhusus();
+      var labelQty = totalQty + " item dipilih";
+      if (khusus) {
+        labelQty += " + 1 catatan khusus";
+      }
+      document.getElementById("ringkasQty").textContent = labelQty;
       document.getElementById("ringkasTotal").textContent = "Est. " + rupiah(totalRp);
-      document.getElementById("modalTotal").textContent = "Estimasi Total: " + rupiah(totalRp);
+      document.getElementById("modalTotal").textContent = "Estimasi Total Katalog: " + rupiah(totalRp);
     }
 
     function renderProdukGrid(items, targetId, labelTombol) {
@@ -1153,10 +1223,33 @@
       }
     }
 
+    function updatePreviewKhususModal(teks) {
+      var preview = document.getElementById("previewPesananKhusus");
+      if (teks) {
+        preview.style.display = "block";
+        preview.innerHTML = "";
+        var lbl = document.createElement("strong");
+        lbl.textContent = "Pesanan Tambahan di Luar Katalog: ";
+        var isi = document.createElement("span");
+        isi.textContent = teks;
+        preview.appendChild(lbl);
+        preview.appendChild(isi);
+      } else {
+        preview.style.display = "none";
+        preview.innerHTML = "";
+      }
+    }
+
     function renderModalKeranjang() {
       var box = document.getElementById("daftarKeranjang");
+      var khusus = getPesananKhusus();
+      document.getElementById("inpPesananKhususModal").value = khusus;
+      updatePreviewKhususModal(khusus);
+
       if (cart.length === 0) {
-        box.innerHTML = '<div class="detail-kecil">Belum ada item yang dipilih.</div>';
+        box.innerHTML = '<div class="detail-kecil">' +
+          (khusus ? 'Tidak ada item dari katalog (hanya pesanan tambahan di bawah).' : 'Belum ada item yang dipilih.') +
+          '</div>';
         return;
       }
       box.innerHTML = "";
@@ -1267,6 +1360,23 @@
       });
     }
 
+    // Sinkronisasi input pesanan tambahan di halaman & di modal
+    document.getElementById("inpPesananKhusus").addEventListener("input", function() {
+      renderBarKeranjang();
+    });
+
+    document.getElementById("inpPesananKhususModal").addEventListener("input", function() {
+      var val = this.value;
+      document.getElementById("inpPesananKhusus").value = val;
+      updatePreviewKhususModal(val.trim());
+      renderBarKeranjang();
+      if (cart.length === 0) {
+        document.getElementById("daftarKeranjang").innerHTML = '<div class="detail-kecil">' +
+          (val.trim() ? 'Tidak ada item dari katalog (hanya pesanan tambahan di bawah).' : 'Belum ada item yang dipilih.') +
+          '</div>';
+      }
+    });
+
     // Logika Gerbang Persetujuan Aturan (Selalu Muncul Saat Buka Halaman)
     var chkSetuju = document.getElementById("chkSetujuAturan");
     var btnBukaFormPO = document.getElementById("btnBukaFormPO");
@@ -1326,8 +1436,10 @@
         alert("Silakan setujui Aturan Singkat Pre-Order terlebih dahulu.");
         return;
       }
-      if (cart.length === 0) {
-        alert("Pilih minimal 1 bahan terlebih dahulu!");
+
+      var pesananKhusus = document.getElementById("inpPesananKhususModal").value.trim();
+      if (cart.length === 0 && !pesananKhusus) {
+        alert("Pilih minimal 1 bahan dari katalog atau isi Pesanan Tambahan di Luar Katalog terlebih dahulu!");
         return;
       }
 
@@ -1343,7 +1455,11 @@
         total += (q * h);
         parts.push(cart[i].nama + " (" + q + "x Est. " + rupiah(h) + ")");
       }
-      var detailText = parts.join(", ");
+
+      var detailText = parts.length > 0 ? parts.join(", ") : "(Hanya pesanan tambahan di luar katalog)";
+      if (pesananKhusus) {
+        detailText += " | Pesanan Tambahan di Luar Katalog: " + pesananKhusus;
+      }
 
       var btnSubmit = document.getElementById("btnKirimPesanan");
       btnSubmit.disabled = true;
@@ -1371,20 +1487,29 @@
       })
       .finally(function() {
         var noAdmin = (stateData.whatsappToko || "6282136428885").replace(/[^0-9]/g, "");
-        var rincianItemWA = parts.map(function(p) { return "  • " + p; }).join("\n");
+        var rincianItemWA = parts.length > 0
+          ? parts.map(function(p) { return "  • " + p; }).join("\n")
+          : "  • (Tidak ada item katalog)";
+        var blokTambahanWA = pesananKhusus
+          ? ("- Pesanan Tambahan di Luar Katalog:\n  • " + pesananKhusus + "\n")
+          : "";
+
         var pesanWA = encodeURIComponent(
           "Halo *" + (stateData.namaToko || "DapurEmak") + "*, saya mau pesan *PRE-ORDER*:\n" +
           "- Nama: " + nama + "\n" +
           "- No. WA: " + wa + "\n" +
           "- Alamat/Blok: " + alamat + "\n" +
-          "- Rincian Pesanan (Estimasi):\n" + rincianItemWA + "\n" +
-          "- Estimasi Total: *" + rupiah(total) + "*\n" +
+          "- Rincian Pesanan Katalog (Estimasi):\n" + rincianItemWA + "\n" +
+          blokTambahanWA +
+          "- Estimasi Total Katalog: *" + rupiah(total) + "*\n" +
           "- Rencana Pembayaran: " + bayar + "\n" +
           "- Catatan: Menunggu info *harga fixed/terkunci + ongkir* via WA untuk segera transfer sebelum jam 16.00.\n" +
           "- Aturan PO: *Sudah dibaca & disetujui* (Antar maks. jam 09.00, konfirmasi/kendala maks. jam 13.00)"
         );
 
         cart = [];
+        document.getElementById("inpPesananKhusus").value = "";
+        document.getElementById("inpPesananKhususModal").value = "";
         sinkronSemuaTampilan();
         document.getElementById("modalCheckout").classList.remove("open");
         btnSubmit.disabled = false;
