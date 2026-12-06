@@ -1794,8 +1794,17 @@
         });
       });
     })();
+     function updateLinkHubAdmin() {
+      var elAdmin = document.getElementById("btnHubAdmin");
+      if (!elAdmin) return;
+      var noAdmin = (stateData.whatsappToko || "6282136428885").replace(/[^0-9]/g, "");
+      var teksAwal = encodeURIComponent("Halo admin, ");
+      elAdmin.href = noAdmin ? ("https://wa.me/" + noAdmin + "?text=" + teksAwal) : "#";
+    }
+    updateLinkHubAdmin();
 
     muatKatalog();
+   
   </script>
 </body>
 </html>
