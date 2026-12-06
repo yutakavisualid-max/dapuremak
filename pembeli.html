@@ -1442,16 +1442,11 @@
           throw new Error(data.message || "Gagal memuat data");
         }
 
-        stateData = data;
         var stLabel = String(data.statusToko || "BUKA").toUpperCase();
-        var kuotaInfo = (typeof data.pesananHariIni === "number" && typeof data.kuotaHarian === "number")
-          ? ("Kuota hari ini: " + data.pesananHariIni + "/" + data.kuotaHarian + " pesanan.")
-          : "";
 
         document.getElementById("namaToko").textContent = data.namaToko || "DapurEmak";
         document.getElementById("statusTokoText").textContent =
-          "Kode: " + storeId + " • Status: " + stLabel + (kuotaInfo ? (" • " + kuotaInfo) : "");
-
+          "Kode: " + storeId + " • Status: " + stLabel;
         if (data.pesanPeringatan) {
           document.getElementById("bannerPeringatan").textContent = data.pesanPeringatan;
         }
