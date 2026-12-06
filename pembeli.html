@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -532,6 +532,20 @@
     </div>
   </div>
 
+  <!-- Blok Pemberitahuan Kuota Penuh / Toko Tutup -->
+  <div class="container" id="boxKuotaPenuh" style="display:none;">
+    <div class="gate-card" style="border-color: #f59e0b; background: #fffbeb; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.14);">
+      <div class="gate-head">
+        <h2 class="gate-title" style="color: #92400e;">Pemesanan Ditutup</h2>
+        <span class="gate-pill">Kuota Harian</span>
+      </div>
+      <p id="teksKuotaPenuh" style="margin: 8px 0 0; font-size: 14.5px; font-weight: 700; color: #78350f; line-height: 1.55;">
+        Mohon maaf, kuota pemesanan harian sudah tercapai dan akan tersedia kembali esok hari.
+      </p>
+      <div class="detail-kecil" id="infoKuotaTambahan" style="margin-top: 8px; color: #92400e;"></div>
+    </div>
+  </div>
+
   <!-- Gerbang Aturan Utama (Selalu Muncul di Depan Setiap Kali Buka) -->
   <div class="container" id="gateAturan">
     <div class="gate-card">
@@ -772,17 +786,25 @@
     var urlParams = new URLSearchParams(window.location.search);
     var storeId = (urlParams.get("store") || localStorage.getItem("dapuremak_store") || "DPR_SLM_01").trim();
 
+    var PESAN_KUOTA_PENUH = "Mohon maaf, kuota pemesanan harian sudah tercapai dan akan tersedia kembali esok hari.";
+
     var stateData = {
       namaToko: "DapurEmak",
       whatsappToko: "",
       infoBayar: "",
       pesanPeringatan: "",
+      statusToko: "BUKA",
+      kuotaHarian: 20,
+      pesananHariIni: 0,
+      sisaKuota: 20,
+      kuotaPenuh: false,
       produkUtama: [],
       produkPelengkap: [],
       menus: []
     };
     var cart = [];
     var aturanDisetujui = false;
+    var statusTokoAktif = "BUKA";
 
     function parseAngka(val) {
       if (typeof val === "number") return isNaN(val) ? 0 : Math.round(val);
@@ -793,6 +815,10 @@
 
     function rupiah(angka) {
       return "Rp " + parseAngka(angka).toLocaleString("id-ID");
+    }
+
+    function isTokoTutup() {
+      return statusTokoAktif === "TUTUP";
     }
 
     function getPesananKhusus() {
@@ -851,7 +877,77 @@
       }
     }
 
+    function terapkanStatusToko(statusVal, infoTambahan) {
+      var stNorm = String(statusVal || "BUKA").trim().toUpperCase();
+      statusTokoAktif = (stNorm === "TUTUP" || stNorm === "NONAKTIF" || stNorm.indexOf("BANNED") !== -1)
+        ? "TUTUP"
+        : "BUKA";
+
+      var tutup = isTokoTutup();
+      var boxPenuh = document.getElementById("boxKuotaPenuh");
+      var teksPenuh = document.getElementById("teksKuotaPenuh");
+      var infoKuota = document.getElementById("infoKuotaTambahan");
+      var gateAturan = document.getElementById("gateAturan");
+      var kontenPO = document.getElementById("kontenUtamaPO");
+      var barCheckout = document.getElementById("barCheckoutPO");
+      var modalCheckout = document.getElementById("modalCheckout");
+      var chkSetujuEl = document.getElementById("chkSetujuAturan");
+      var btnBukaEl = document.getElementById("btnBukaFormPO");
+      var btnCheckoutEl = document.getElementById("btnBukaCheckout");
+      var btnKirimEl = document.getElementById("btnKirimPesanan");
+
+      if (teksPenuh) {
+        teksPenuh.textContent = PESAN_KUOTA_PENUH;
+      }
+      if (infoKuota) {
+        infoKuota.textContent = infoTambahan || "";
+      }
+
+      if (tutup) {
+        if (boxPenuh) boxPenuh.style.display = "";
+        if (gateAturan) gateAturan.style.display = "none";
+        if (kontenPO) kontenPO.style.display = "none";
+        if (barCheckout) barCheckout.classList.remove("show");
+        if (modalCheckout) modalCheckout.classList.remove("open");
+
+        if (chkSetujuEl) chkSetujuEl.disabled = true;
+        if (btnBukaEl) btnBukaEl.disabled = true;
+        if (btnCheckoutEl) btnCheckoutEl.disabled = true;
+        if (btnKirimEl) btnKirimEl.disabled = true;
+
+        var kontrolPO = document.querySelectorAll(
+          "#kontenUtamaPO button, #kontenUtamaPO input, #kontenUtamaPO select, #kontenUtamaPO textarea, #modalCheckout button, #modalCheckout input, #modalCheckout select, #modalCheckout textarea"
+        );
+        for (var i = 0; i < kontrolPO.length; i++) {
+          kontrolPO[i].disabled = true;
+        }
+      } else {
+        if (boxPenuh) boxPenuh.style.display = "none";
+        if (chkSetujuEl) chkSetujuEl.disabled = false;
+        if (btnBukaEl && chkSetujuEl) btnBukaEl.disabled = !chkSetujuEl.checked;
+        if (btnCheckoutEl) btnCheckoutEl.disabled = false;
+        if (btnKirimEl) btnKirimEl.disabled = false;
+
+        var kontrolAktif = document.querySelectorAll(
+          "#kontenUtamaPO button, #kontenUtamaPO input, #kontenUtamaPO select, #kontenUtamaPO textarea, #modalCheckout button, #modalCheckout input, #modalCheckout select, #modalCheckout textarea"
+        );
+        for (var j = 0; j < kontrolAktif.length; j++) {
+          kontrolAktif[j].disabled = false;
+        }
+
+        if (aturanDisetujui && kontenPO) {
+          kontenPO.style.display = "";
+          if (barCheckout) barCheckout.classList.add("show");
+        } else if (gateAturan) {
+          gateAturan.style.display = "";
+        }
+      }
+
+      sinkronSemuaTampilan();
+    }
+
     function setItemAdaDiKeranjang(item, aktif) {
+      if (isTokoTutup()) return false;
       var stokTersedia = getStokItem(item);
       var hargaSatuan = hargaEfektif(item);
       var idx = -1;
@@ -882,6 +978,10 @@
     }
 
     function ubahQtyItem(item, delta) {
+      if (isTokoTutup()) {
+        alert(PESAN_KUOTA_PENUH);
+        return;
+      }
       var d = parseAngka(delta);
       var stokTersedia = getStokItem(item);
       var hargaSatuan = hargaEfektif(item);
@@ -928,6 +1028,7 @@
     }
 
     function toggleSemuaBahanMenu(menuIndex, pilihSemua) {
+      if (isTokoTutup()) return;
       var menu = stateData.menus[menuIndex];
       if (!menu || !menu.bahan || menu.bahan.length === 0) return;
       for (var i = 0; i < menu.bahan.length; i++) {
@@ -965,6 +1066,8 @@
         return;
       }
       el.innerHTML = "";
+      var tutup = isTokoTutup();
+
       for (var i = 0; i < items.length; i++) {
         (function(item) {
           var infoDiskon = hitungDiskon(item.harga, item.diskon);
@@ -1019,6 +1122,7 @@
             var btnMinus = document.createElement("button");
             btnMinus.type = "button";
             btnMinus.className = "btn-outline";
+            btnMinus.disabled = tutup;
             btnMinus.textContent = "-";
             btnMinus.addEventListener("click", function() {
               ubahQtyItem(item, -1);
@@ -1031,6 +1135,7 @@
             var btnPlus = document.createElement("button");
             btnPlus.type = "button";
             btnPlus.className = "btn-sm";
+            btnPlus.disabled = tutup;
             btnPlus.textContent = "+";
             btnPlus.addEventListener("click", function() {
               ubahQtyItem(item, 1);
@@ -1044,6 +1149,7 @@
             var btn = document.createElement("button");
             btn.type = "button";
             btn.className = "btn-sm";
+            btn.disabled = tutup;
             btn.textContent = labelTombol || "+ Tambah";
             btn.addEventListener("click", function() {
               ubahQtyItem(item, 1);
@@ -1070,6 +1176,8 @@
         return;
       }
       el.innerHTML = "";
+      var tutup = isTokoTutup();
+
       for (var i = 0; i < menus.length; i++) {
         (function(m, idx) {
           var wrapper = document.createElement("div");
@@ -1138,6 +1246,7 @@
             if (adaStok) {
               var btnAll = document.createElement("button");
               btnAll.type = "button";
+              btnAll.disabled = tutup;
               btnAll.className = semuaTercentang ? "btn-outline" : "btn-sm";
               btnAll.textContent = semuaTercentang ? "Batal Semua" : "Pilih Semua";
               btnAll.addEventListener("click", function(ev) {
@@ -1162,7 +1271,7 @@
                 var cb = document.createElement("input");
                 cb.type = "checkbox";
                 cb.checked = isChecked;
-                cb.disabled = stokB <= 0;
+                cb.disabled = tutup || (stokB <= 0);
                 cb.addEventListener("change", function() {
                   setItemAdaDiKeranjang(bahanItem, cb.checked);
                   sinkronSemuaTampilan();
@@ -1253,6 +1362,8 @@
         return;
       }
       box.innerHTML = "";
+      var tutup = isTokoTutup();
+
       for (var i = 0; i < cart.length; i++) {
         (function(c) {
           var q = parseAngka(c.qty);
@@ -1276,6 +1387,7 @@
           var btnMin = document.createElement("button");
           btnMin.type = "button";
           btnMin.className = "btn-outline";
+          btnMin.disabled = tutup;
           btnMin.textContent = "-";
           btnMin.addEventListener("click", function() {
             ubahQtyItem({ id: c.id, namaProduct: c.nama, harga: h, diskon: 0, stok: s }, -1);
@@ -1284,6 +1396,7 @@
           var btnPlus = document.createElement("button");
           btnPlus.type = "button";
           btnPlus.className = "btn-outline";
+          btnPlus.disabled = tutup;
           btnPlus.style.marginLeft = "4px";
           btnPlus.textContent = "+";
           btnPlus.addEventListener("click", function() {
@@ -1331,8 +1444,15 @@
         }
 
         stateData = data;
+        var stLabel = String(data.statusToko || "BUKA").toUpperCase();
+        var kuotaInfo = (typeof data.pesananHariIni === "number" && typeof data.kuotaHarian === "number")
+          ? ("Kuota hari ini: " + data.pesananHariIni + "/" + data.kuotaHarian + " pesanan.")
+          : "";
+
         document.getElementById("namaToko").textContent = data.namaToko || "DapurEmak";
-        document.getElementById("statusTokoText").textContent = "Kode: " + storeId + " • Status: " + (data.statusToko || "BUKA");
+        document.getElementById("statusTokoText").textContent =
+          "Kode: " + storeId + " • Status: " + stLabel + (kuotaInfo ? (" • " + kuotaInfo) : "");
+
         if (data.pesanPeringatan) {
           document.getElementById("bannerPeringatan").textContent = data.pesanPeringatan;
         }
@@ -1352,8 +1472,7 @@
           openMenuSet[0] = true;
         }
 
-        renderMenus(data.menus || []);
-        renderSemuaGrid();
+        terapkanStatusToko(data.statusToko, kuotaInfo);
       })
       .catch(function(err) {
         document.getElementById("statusTokoText").textContent = "Gagal terhubung ke server: " + err.message;
@@ -1382,10 +1501,20 @@
     var btnBukaFormPO = document.getElementById("btnBukaFormPO");
 
     chkSetuju.addEventListener("change", function() {
+      if (isTokoTutup()) {
+        chkSetuju.checked = false;
+        btnBukaFormPO.disabled = true;
+        return;
+      }
       btnBukaFormPO.disabled = !chkSetuju.checked;
     });
 
     btnBukaFormPO.addEventListener("click", function() {
+      if (isTokoTutup()) {
+        alert(PESAN_KUOTA_PENUH);
+        terapkanStatusToko("TUTUP");
+        return;
+      }
       if (!chkSetuju.checked) return;
       aturanDisetujui = true;
       document.getElementById("gateAturan").style.display = "none";
@@ -1398,7 +1527,9 @@
     document.getElementById("btnLihatUlangAturan").addEventListener("click", function() {
       document.getElementById("kontenUtamaPO").style.display = "none";
       document.getElementById("barCheckoutPO").classList.remove("show");
-      document.getElementById("gateAturan").style.display = "";
+      if (!isTokoTutup()) {
+        document.getElementById("gateAturan").style.display = "";
+      }
       document.getElementById("boxKonfirmasiRating").style.display = "";
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -1407,6 +1538,7 @@
     var tabBoxes = document.querySelectorAll(".tab-box");
     for (var p = 0; p < tabBoxes.length; p++) {
       tabBoxes[p].addEventListener("click", function() {
+        if (isTokoTutup()) return;
         for (var k = 0; k < tabBoxes.length; k++) {
           tabBoxes[k].classList.remove("active");
         }
@@ -1421,6 +1553,11 @@
     document.getElementById("inpBayar").addEventListener("change", updateInfoPembayaran);
 
     document.getElementById("btnBukaCheckout").addEventListener("click", function() {
+      if (isTokoTutup()) {
+        alert(PESAN_KUOTA_PENUH);
+        terapkanStatusToko("TUTUP");
+        return;
+      }
       renderModalKeranjang();
       updateInfoPembayaran();
       document.getElementById("modalCheckout").classList.add("open");
@@ -1432,6 +1569,11 @@
 
     document.getElementById("formCheckout").addEventListener("submit", function(e) {
       e.preventDefault();
+      if (isTokoTutup()) {
+        alert(PESAN_KUOTA_PENUH);
+        terapkanStatusToko("TUTUP");
+        return;
+      }
       if (!aturanDisetujui) {
         alert("Silakan setujui Aturan Singkat Pre-Order terlebih dahulu.");
         return;
@@ -1465,6 +1607,8 @@
       btnSubmit.disabled = true;
       btnSubmit.textContent = "Menyimpan pesanan PO...";
 
+      var ditolakKuota = false;
+
       fetch(API_URL, {
         method: "POST",
         body: JSON.stringify({
@@ -1482,10 +1626,30 @@
           }
         })
       })
+      .then(function(res) { return res.json(); })
+      .then(function(resp) {
+        if (resp && resp.status !== "success") {
+          if (resp.code === "KUOTA_PENUH" || resp.code === "TOKO_TUTUP" || resp.statusToko === "TUTUP") {
+            ditolakKuota = true;
+            alert(PESAN_KUOTA_PENUH);
+            terapkanStatusToko("TUTUP");
+          } else {
+            alert(resp.message || "Gagal menyimpan pesanan.");
+            ditolakKuota = true;
+          }
+        }
+      })
       .catch(function(err) {
         console.warn("Simpan sheet kendala:", err);
       })
       .finally(function() {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Kirim Pesanan PO ke WhatsApp";
+
+        if (ditolakKuota || isTokoTutup()) {
+          return;
+        }
+
         var noAdmin = (stateData.whatsappToko || "6282136428885").replace(/[^0-9]/g, "");
         var rincianItemWA = parts.length > 0
           ? parts.map(function(p) { return "  • " + p; }).join("\n")
@@ -1512,8 +1676,6 @@
         document.getElementById("inpPesananKhususModal").value = "";
         sinkronSemuaTampilan();
         document.getElementById("modalCheckout").classList.remove("open");
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = "Kirim Pesanan PO ke WhatsApp";
 
         if (noAdmin) {
           window.open("https://wa.me/" + noAdmin + "?text=" + pesanWA, "_blank");
