@@ -1442,13 +1442,26 @@
           throw new Error(data.message || "Gagal memuat data");
         }
 
-        var stLabel = String(data.statusToko || "BUKA").toUpperCase();
+        stateData.namaToko = data.namaToko || "DapurEmak";
+        stateData.whatsappToko = data.whatsappToko || "";
+        stateData.infoBayar = data.infoBayar || "";
+        stateData.pesanPeringatan = data.pesanPeringatan || "";
+        stateData.statusToko = data.statusToko || "BUKA";
+        stateData.kuotaHarian = data.kuotaHarian;
+        stateData.pesananHariIni = data.pesananHariIni;
+        stateData.sisaKuota = data.sisaKuota;
+        stateData.kuotaPenuh = !!data.kuotaPenuh;
+        stateData.produkUtama = Array.isArray(data.produkUtama) ? data.produkUtama : [];
+        stateData.produkPelengkap = Array.isArray(data.produkPelengkap) ? data.produkPelengkap : [];
+        stateData.menus = Array.isArray(data.menus) ? data.menus : [];
 
-        document.getElementById("namaToko").textContent = data.namaToko || "DapurEmak";
+        var stLabel = String(stateData.statusToko || "BUKA").toUpperCase();
+
+        document.getElementById("namaToko").textContent = stateData.namaToko;
         document.getElementById("statusTokoText").textContent =
           "Kode: " + storeId + " • Status: " + stLabel;
-        if (data.pesanPeringatan) {
-          document.getElementById("bannerPeringatan").textContent = data.pesanPeringatan;
+        if (stateData.pesanPeringatan) {
+          document.getElementById("bannerPeringatan").textContent = stateData.pesanPeringatan;
         }
 
         updateInfoPembayaran();
@@ -1462,13 +1475,12 @@
           logoBox.appendChild(img);
         }
 
-        if (data.menus && data.menus.length > 0) {
+        if (stateData.menus.length > 0) {
           openMenuSet[0] = true;
         }
 
-        terapkanStatusToko(data.statusToko);
-      })
-      .catch(function(err) {
+        terapkanStatusToko(stateData.statusToko);
+      })      .catch(function(err) {
         document.getElementById("statusTokoText").textContent = "Gagal terhubung ke server: " + err.message;
       });
     }
