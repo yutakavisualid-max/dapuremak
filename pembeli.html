@@ -1466,7 +1466,7 @@
           openMenuSet[0] = true;
         }
 
-        terapkanStatusToko(data.statusToko, kuotaInfo);
+        terapkanStatusToko(data.statusToko);
       })
       .catch(function(err) {
         document.getElementById("statusTokoText").textContent = "Gagal terhubung ke server: " + err.message;
